@@ -1,217 +1,1509 @@
 <!doctype html>
-<html lang="zh-Hant">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="description" content="NEW ERA 官方網站｜ARK PROJECT 打造的 FiveM Roleplay 城市。">
-  <meta name="theme-color" content="#100d0f">
-  <title>NEW ERA YOUR STORY STARTS HERE</title>
-  <link rel="icon" type="image/png" href="./assets/mochi-new-era-logo.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700;800;900&family=Noto+Serif+TC:wght@600;700;800;900&display=swap" rel="stylesheet">
-  <style>
-    :root{
-      --bg:#100d0f;--panel:#171216;--panel-2:#21191e;--ink:#f7f2ef;--muted:#aaa0a5;
-      --pink:#f4a7b9;--pink-deep:#d97796;--paper:#f6efec;--line:rgba(247,242,239,.15);
-      --line-strong:rgba(247,242,239,.34);--danger:#ef775f;--max:1460px;--ease:cubic-bezier(.2,.8,.2,1)
-    }
-    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;min-width:320px;color:var(--ink);background:var(--bg);font-family:"Noto Sans TC","Microsoft JhengHei","PingFang TC",sans-serif;line-height:1.65;text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased}body.locked{overflow:hidden}
-    a{color:inherit;text-decoration:none}button{font:inherit;color:inherit}button,a{-webkit-tap-highlight-color:transparent}img{display:block;width:100%}::selection{color:var(--bg);background:var(--pink)}
-    :focus-visible{outline:2px solid var(--pink);outline-offset:4px}.skip{position:fixed;left:16px;top:16px;z-index:600;padding:10px 14px;color:var(--bg);background:var(--pink);transform:translateY(-160%);transition:.2s}.skip:focus{transform:none}
-    .grain{position:fixed;inset:0;z-index:250;pointer-events:none;opacity:.035;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.9'/%3E%3C/svg%3E")}.progress{position:fixed;inset:0 auto auto 0;z-index:500;width:0;height:2px;background:var(--pink)}
-    .shell{width:min(var(--max),calc(100% - 72px));margin:auto}.page{display:none;min-height:70vh}.page.active{display:block;animation:pageIn .5s var(--ease) both}@keyframes pageIn{from{opacity:0;transform:translateY(12px)}}
-
-    /* navigation */
-    .header{position:sticky;top:0;z-index:120;background:rgba(16,13,15,.9);border-bottom:1px solid var(--line);backdrop-filter:blur(18px)}.nav{min-height:84px;display:grid;grid-template-columns:260px 1fr auto;align-items:center;gap:24px}
-    .brand{width:max-content;display:inline-flex;align-items:center;gap:12px}.brand img{width:54px;height:54px;object-fit:contain;filter:drop-shadow(0 0 13px rgba(244,167,185,.22))}.brand-type{display:grid;line-height:1}.brand-type b{font-size:21px;letter-spacing:-.07em}.brand-type small{margin-top:7px;color:var(--muted);font-size:8px;font-weight:700;letter-spacing:.22em}
-    .desktop-nav{display:flex;justify-content:center;gap:clamp(16px,2vw,34px)}.nav-link{position:relative;padding:31px 0 28px;color:var(--muted);font-size:11px;font-weight:600;letter-spacing:.08em;transition:color .2s}.nav-link:after{content:"";position:absolute;left:0;right:100%;bottom:-1px;height:2px;background:var(--pink);transition:right .3s var(--ease)}.nav-link:hover,.nav-link.current{color:var(--ink)}.nav-link:hover:after,.nav-link.current:after{right:0}
-    .actions{display:flex;align-items:center;gap:10px}.button,.nav-cta,.support-cta{min-height:46px;padding:0 20px;display:inline-flex;align-items:center;justify-content:center;gap:12px;border:0;color:var(--bg);background:var(--pink);font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;transition:transform .25s var(--ease),background .25s,color .25s}.button:hover,.nav-cta:hover,.support-cta:hover{transform:translateY(-2px);background:var(--ink)}.support-cta{color:var(--ink);background:transparent;border:1px solid var(--line-strong)}.support-cta:hover{color:var(--bg);background:var(--ink)}.button.outline{color:var(--ink);background:transparent;border:1px solid var(--line-strong)}.button.outline:hover{color:var(--bg);background:var(--ink)}.button.dark{color:var(--ink);background:var(--bg)}.button.dark:hover{color:var(--bg);background:var(--pink)}
-    .menu-btn{width:46px;height:46px;display:none;place-items:center;border:1px solid var(--line);background:transparent;cursor:pointer}.menu-lines,.menu-lines:before,.menu-lines:after{width:18px;height:1px;display:block;background:var(--ink);transition:.25s}.menu-lines{position:relative}.menu-lines:before,.menu-lines:after{content:"";position:absolute;left:0}.menu-lines:before{top:-6px}.menu-lines:after{top:6px}
-    .mobile-menu{display:none;position:fixed;inset:84px 0 0;z-index:110;padding:32px 36px 48px;background:var(--bg);overflow:auto}.mobile-menu.open{display:flex;flex-direction:column}.mobile-menu>a{padding:18px 0;border-bottom:1px solid var(--line);font-size:clamp(25px,7vw,40px);font-weight:700;letter-spacing:-.05em}.mobile-menu .menu-foot{margin-top:auto;padding-top:36px;display:grid;gap:10px}.mobile-menu .button{width:100%}
-
-    /* hero */
-    .hero{position:relative;min-height:calc(100svh - 84px);overflow:hidden;border-bottom:1px solid var(--line)}.hero-media{position:absolute;inset:0}.hero-media:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,7,9,.97),rgba(10,7,9,.7) 43%,rgba(10,7,9,.1) 78%),linear-gradient(0deg,rgba(10,7,9,.75),transparent 45%)}.hero-media img{height:100%;object-fit:cover;object-position:56% 46%;filter:saturate(.68) contrast(1.08);animation:heroZoom 15s ease-out both}@keyframes heroZoom{from{transform:scale(1.07)}to{transform:scale(1)}}
-    .hero-grid{position:relative;z-index:2;min-height:calc(100svh - 84px);padding:76px 0 60px;display:grid;grid-template-columns:minmax(0,1fr) 330px;align-items:end;gap:60px}.eyebrow{display:inline-flex;align-items:center;gap:11px;margin:0 0 27px;font-size:9px;font-weight:800;letter-spacing:.22em;text-transform:uppercase}.eyebrow:before{content:"";width:34px;height:1px;background:var(--pink)}
-    .hero h1{margin:0 0 32px;font-size:clamp(88px,13.4vw,205px);font-weight:800;line-height:.72;letter-spacing:-.1em;white-space:nowrap}.hero h1 span{color:var(--pink)}.hero-copy>p:not(.eyebrow){max-width:680px;margin:0 0 36px;color:rgba(247,242,239,.78);font-size:clamp(16px,1.4vw,21px);line-height:1.8}.hero-buttons{display:flex;flex-wrap:wrap;gap:12px}
-    .live-card{padding:24px;border:1px solid var(--line);background:rgba(16,13,15,.68);backdrop-filter:blur(15px)}.live-row{display:flex;align-items:center;justify-content:space-between;gap:18px;padding-bottom:18px;border-bottom:1px solid var(--line)}.live-state{display:flex;align-items:center;gap:9px;font-size:10px;font-weight:800;letter-spacing:.09em;text-transform:uppercase}.dot{width:7px;height:7px;border-radius:50%;background:#777}.dot.online{background:var(--pink);box-shadow:0 0 0 5px rgba(244,167,185,.12)}.dot.offline{background:var(--danger)}.live-card small{color:var(--muted);font-size:8px;letter-spacing:.12em;text-transform:uppercase}.player{padding:24px 0 12px}.player strong{display:block;font-size:58px;line-height:1;letter-spacing:-.08em}.player span{display:block;margin-top:10px;color:var(--muted);font-size:11px}.mini-data{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}.mini-data>div{padding-top:14px;border-top:1px solid var(--line)}.mini-data b{display:block;margin-top:5px;font-size:12px}.side-label{position:absolute;right:0;top:36px;color:rgba(247,242,239,.48);font-size:8px;letter-spacing:.2em;writing-mode:vertical-rl}
-    .ticker{overflow:hidden;color:var(--bg);background:var(--pink)}.ticker-track{width:max-content;display:flex;animation:ticker 26s linear infinite}.ticker span{padding:13px 18px;font-size:9px;font-weight:900;letter-spacing:.18em;white-space:nowrap}@keyframes ticker{to{transform:translateX(-50%)}}
-
-    /* shared */
-    .section{padding:clamp(88px,11vw,165px) 0;border-bottom:1px solid var(--line)}.kicker{margin:0 0 20px;color:var(--pink);font-size:9px;font-weight:800;letter-spacing:.2em;text-transform:uppercase}.display{margin:0;font-size:clamp(46px,7.4vw,112px);font-weight:800;line-height:1.15;letter-spacing:.015em;text-wrap:balance}.stroke{color:var(--pink);-webkit-text-stroke:0;text-shadow:0 0 28px rgba(244,167,185,.18)}.section-head{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(280px,.65fr);align-items:end;gap:80px;margin-bottom:68px}.section-head>p{margin:0;color:var(--muted);font-size:14px;line-height:1.95}.reveal{opacity:0;transform:translateY(28px);transition:opacity .75s var(--ease),transform .75s var(--ease)}.reveal.in{opacity:1;transform:none}
-    .manifesto{display:grid;grid-template-columns:1.05fr .95fr;gap:1px;background:var(--line);border:1px solid var(--line)}.manifesto-copy{padding:clamp(34px,5vw,72px);background:var(--panel)}.manifesto blockquote{margin:0;font-size:clamp(30px,4vw,60px);font-weight:700;line-height:1.17;letter-spacing:-.055em}.manifesto blockquote em{color:var(--pink);font-style:normal}.manifesto-copy>p{max-width:640px;margin:42px 0 0;color:var(--muted);font-size:14px;line-height:2}.data-grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line)}.data-cell{min-height:205px;padding:28px;display:flex;flex-direction:column;justify-content:space-between;background:var(--bg)}.data-cell small{color:var(--muted);font-size:8px;font-weight:700;letter-spacing:.16em;text-transform:uppercase}.data-cell strong{font-size:clamp(28px,3.4vw,54px);line-height:1;letter-spacing:-.065em}.data-cell span{color:var(--muted);font-size:11px}
-    .cast-stage{display:grid;grid-template-columns:minmax(0,1.18fr) minmax(330px,.82fr);overflow:hidden;background:var(--panel);border:1px solid var(--line)}.cast-poster{position:relative;min-width:0;aspect-ratio:1/1;padding:0;overflow:hidden;background:#0b080a;border:0;border-right:1px solid var(--line);cursor:zoom-in}.cast-poster img{height:100%;object-fit:cover;transition:transform .8s var(--ease),filter .4s}.cast-poster:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(8,5,7,.6),transparent 48%)}.cast-poster:hover img{transform:scale(1.025);filter:saturate(1.08)}.cast-poster-mark{position:absolute;z-index:2;left:28px;right:28px;bottom:24px;display:flex;justify-content:space-between;color:#fff;font-size:9px;font-weight:800;letter-spacing:.15em;text-transform:uppercase}.cast-copy{padding:clamp(34px,5vw,74px);display:flex;flex-direction:column}.cast-copy h3{margin:0 0 28px;font-size:clamp(42px,5.2vw,78px);line-height:.94;letter-spacing:-.07em}.cast-copy h3 em{color:var(--pink);font-style:normal}.cast-copy>p:not(.kicker){margin:0;color:var(--muted);font-size:14px;line-height:2}.cast-tags{margin:34px 0;display:flex;flex-wrap:wrap;gap:8px}.cast-tags span{padding:9px 11px;border:1px solid var(--line);color:var(--ink);font-size:8px;font-weight:800;letter-spacing:.12em}.cast-note{margin-top:auto;padding-top:25px;border-top:1px solid var(--line);color:var(--pink);font-size:12px;line-height:1.8}.cast-grid{margin-top:16px;display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:8px}.cast-card{position:relative;min-width:0;aspect-ratio:3/4;padding:0;overflow:hidden;background:var(--panel);border:1px solid var(--line);cursor:zoom-in}.cast-card img{height:100%;object-fit:cover;object-position:50% 18%;filter:saturate(.82);transition:transform .6s var(--ease),filter .35s}.cast-card:after{content:"";position:absolute;inset:45% 0 0;background:linear-gradient(transparent,rgba(8,5,7,.8))}.cast-card span{position:absolute;z-index:2;left:13px;bottom:12px;color:#fff;font-size:8px;font-weight:800;letter-spacing:.14em}.cast-card:hover img{transform:scale(1.045);filter:saturate(1.05)}
-    .partner-showcase{display:grid;grid-template-columns:minmax(320px,.92fr) minmax(0,1.08fr);gap:1px;overflow:hidden;background:var(--line);border:1px solid var(--line)}.partner-logo-panel{position:relative;min-height:620px;padding:clamp(44px,7vw,100px);display:grid;place-items:center;overflow:hidden;background:radial-gradient(circle at 25% 20%,rgba(242,132,228,.25),transparent 34%),radial-gradient(circle at 78% 75%,rgba(132,236,216,.2),transparent 36%),#151019}.partner-logo-panel:before{content:"DX";position:absolute;right:-.08em;bottom:-.28em;color:rgba(255,255,255,.025);font-size:420px;font-weight:900;line-height:1;letter-spacing:-.14em}.partner-logo-panel>img{position:relative;z-index:1;width:min(520px,90%);filter:drop-shadow(0 28px 60px rgba(0,0,0,.35))}.partner-copy{padding:clamp(40px,6vw,90px);display:flex;flex-direction:column;justify-content:center;background:var(--panel)}.partner-wordmark{width:130px;height:23px;margin-bottom:38px;object-fit:contain}.partner-copy h2{margin:0 0 30px;font-size:clamp(45px,6vw,88px);line-height:.92;letter-spacing:-.075em}.partner-copy h2 em{color:var(--pink);font-style:normal}.partner-copy>p:not(.kicker){max-width:680px;margin:0;color:var(--muted);font-size:14px;line-height:2}.partner-tags{margin:38px 0;display:flex;flex-wrap:wrap;gap:8px}.partner-tags span{padding:9px 11px;border:1px solid var(--line);font-size:10px;font-weight:700;letter-spacing:.08em}.partner-tags span:first-child{color:var(--bg);background:var(--pink);border-color:var(--pink)}.partner-credit{padding-top:26px;border-top:1px solid var(--line);color:var(--pink);font-size:12px;line-height:1.9}.partner-works{display:grid;grid-template-columns:1.2fr .8fr .8fr;grid-template-rows:330px 330px;gap:12px}.partner-work{position:relative;min-width:0;padding:0;overflow:hidden;background:var(--panel);border:1px solid var(--line);cursor:zoom-in}.partner-work:first-child{grid-row:1/3}.partner-work img{height:100%;object-fit:cover;object-position:50% 20%;filter:saturate(.86);transition:transform .7s var(--ease),filter .35s}.partner-work:first-child img{object-position:center}.partner-work:after{content:"";position:absolute;inset:50% 0 0;background:linear-gradient(transparent,rgba(8,5,7,.88))}.partner-work span{position:absolute;z-index:2;left:20px;right:20px;bottom:17px;display:flex;justify-content:space-between;gap:16px;color:#fff;font-size:8px;font-weight:800;letter-spacing:.14em;text-transform:uppercase}.partner-work:hover img{transform:scale(1.035);filter:saturate(1.08)}
-    .story-grid{display:grid;grid-template-columns:1.15fr .85fr;grid-template-rows:420px 280px;gap:16px}.story-card{position:relative;overflow:hidden;background:var(--panel)}.story-card:first-child{grid-row:1/3}.story-card img{height:100%;object-fit:cover;filter:saturate(.55) contrast(1.08);transition:transform .8s var(--ease),filter .4s}.story-card:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(8,6,7,.88),transparent 58%)}.story-card:hover img{transform:scale(1.045);filter:saturate(.95)}.story-caption{position:absolute;z-index:2;left:28px;right:28px;bottom:25px;display:flex;justify-content:space-between;align-items:end;gap:20px}.story-caption small{color:var(--pink);font-size:8px;font-weight:800;letter-spacing:.16em;text-transform:uppercase}.story-caption h3{margin:7px 0 0;font-size:clamp(20px,2vw,33px);line-height:1.12;letter-spacing:-.045em}.arrow{width:38px;height:38px;display:grid;place-items:center;flex:0 0 auto;border:1px solid var(--line-strong);font-style:normal}
-    .path-list{border-top:1px solid var(--line)}.path{min-height:126px;display:grid;grid-template-columns:86px minmax(180px,.8fr) 1.2fr 40px;align-items:center;gap:30px;border-bottom:1px solid var(--line);transition:background .25s,padding .35s var(--ease)}.path:hover{padding:0 22px;background:var(--panel)}.path>span{color:var(--pink);font-size:10px;font-weight:800}.path h3{margin:0;font-size:clamp(22px,2.2vw,34px);letter-spacing:-.045em}.path p{margin:0;color:var(--muted);font-size:13px}
-    .ark-section{color:#171218;background:var(--paper)}.ark-grid{min-height:620px;display:grid;grid-template-columns:.74fr 1.26fr;align-items:center;gap:clamp(50px,9vw,130px)}.ark-logo-wrap{position:relative;padding:12%;background:#fff;border-radius:50%;box-shadow:0 34px 80px rgba(42,25,35,.12)}.ark-logo-wrap:after{content:"";position:absolute;inset:-18px;border:1px solid rgba(23,18,24,.18);border-radius:50%}.ark-copy .kicker{color:#a44d6b}.ark-copy h2{margin:0 0 28px;font-size:clamp(48px,7vw,100px);line-height:.92;letter-spacing:-.075em}.ark-copy p{max-width:680px;margin:0 0 34px;color:rgba(23,18,24,.68);font-size:15px;line-height:1.9}.ark-values{display:flex;flex-wrap:wrap;gap:8px}.ark-values span{padding:9px 12px;border:1px solid rgba(23,18,24,.22);font-size:8px;font-weight:800;letter-spacing:.14em}.ark-actions{margin-top:28px}.ark-actions .button{width:max-content}
-    .support-section{padding:clamp(80px,10vw,150px) 0;background:radial-gradient(circle at 82% 22%,rgba(0,156,222,.13),transparent 30%),linear-gradient(135deg,#100d0f 0%,#171216 62%,#101c2b 100%);border-bottom:1px solid var(--line)}.support-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(300px,.85fr);overflow:hidden;border:1px solid var(--line-strong);background:rgba(23,18,22,.84);box-shadow:0 34px 90px rgba(0,0,0,.24)}.support-copy{padding:clamp(42px,6vw,86px)}.support-copy h2{margin:4px 0 24px;font-family:"Noto Serif TC","Microsoft JhengHei",serif;font-size:clamp(56px,7.4vw,108px);font-weight:800;line-height:.95;letter-spacing:-.075em}.support-copy>p:not(.kicker):not(.support-note){max-width:720px;margin:0;color:var(--muted);font-size:15px;line-height:2}.support-note{max-width:720px;margin:26px 0 34px;padding-left:18px;border-left:2px solid var(--pink);color:var(--ink);font-size:12px;line-height:1.9}.support-paypal{width:max-content;color:#fff;background:#0070ba}.support-paypal:hover{color:#fff;background:#003087}.support-mark{position:relative;min-height:510px;padding:clamp(36px,5vw,70px);display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;color:#fff;background:linear-gradient(145deg,#071e3a,#003087 58%,#0070ba)}.support-mark:before{content:"";position:absolute;width:370px;height:370px;right:-155px;top:-135px;border:1px solid rgba(255,255,255,.2);border-radius:50%;box-shadow:0 0 0 45px rgba(255,255,255,.035),0 0 0 90px rgba(255,255,255,.025)}.support-mark small,.support-mark p{position:relative;z-index:1;margin:0;font-size:9px;font-weight:800;letter-spacing:.18em}.support-mark p{line-height:1.8}.support-mark strong{position:relative;z-index:1;font-family:"Noto Sans TC",sans-serif;font-size:clamp(82px,9vw,144px);font-weight:900;line-height:.69;letter-spacing:-.1em}.support-mark strong span{color:#00a8e8}
-    .live-band{color:var(--bg);background:var(--pink)}.live-inner{min-height:430px;display:grid;grid-template-columns:1.15fr .85fr}.live-copy{padding:clamp(44px,7vw,92px) 8vw clamp(44px,7vw,92px) 0}.live-copy .kicker{color:#7d3551}.live-copy h2{margin:0 0 26px;font-size:clamp(48px,7vw,98px);line-height:.92;letter-spacing:-.075em}.live-copy>p{max-width:660px;margin:0 0 34px;color:rgba(16,13,15,.68)}.console{display:grid;grid-template-columns:1fr 1fr;color:var(--ink);background:var(--bg)}.console-cell{min-height:215px;padding:28px;display:flex;flex-direction:column;justify-content:space-between;border-left:1px solid var(--line);border-bottom:1px solid var(--line)}.console-cell small{color:var(--muted);font-size:8px;letter-spacing:.17em;text-transform:uppercase}.console-cell strong{font-size:clamp(22px,2.8vw,42px);line-height:1;letter-spacing:-.055em}.console-cell .server{font-size:12px;letter-spacing:0;word-break:break-all}
-    .program-grid{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);border-left:1px solid var(--line)}.program{min-height:330px;padding:31px;display:flex;flex-direction:column;border-right:1px solid var(--line);border-bottom:1px solid var(--line);transition:background .25s}.program:hover{background:var(--panel)}.program .no{color:var(--pink);font-size:10px;font-weight:800;letter-spacing:.14em}.program h3{margin:auto 0 15px;font-size:28px;line-height:1.1;letter-spacing:-.045em}.program p{margin:0;color:var(--muted);font-size:13px;line-height:1.85}.program small{margin-top:24px;padding-top:16px;border-top:1px solid var(--line);color:var(--ink);font-size:8px;font-weight:700;letter-spacing:.12em}
-    .feature-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.feature{min-width:0;display:flex;flex-direction:column;overflow:hidden;background:var(--panel);border:1px solid var(--line);transition:transform .35s var(--ease),border-color .35s}.feature:hover{transform:translateY(-5px);border-color:rgba(244,167,185,.55)}.feature-media{width:100%;height:auto;aspect-ratio:1/1;padding:0;display:grid;place-items:center;overflow:hidden;background:#1a1318;border:0;border-bottom:1px solid var(--line);cursor:zoom-in}.feature-media img{width:100%;height:100%;object-fit:contain;transition:transform .55s var(--ease)}.feature:hover .feature-media img{transform:scale(1.018)}.feature-copy{padding:29px;display:flex;flex:1;flex-direction:column}.feature .no{color:var(--pink);font-size:9px;font-weight:800;letter-spacing:.15em}.feature h2{margin:22px 0 13px;font-size:30px;line-height:1.12;letter-spacing:-.045em}.feature p{margin:0;color:var(--muted);font-size:13px;line-height:1.85}.feature-points{margin:22px 0 0;padding:18px 0 0;display:grid;gap:9px;border-top:1px solid var(--line);list-style:none}.feature-points li{position:relative;padding-left:18px;color:var(--ink);font-size:11px;line-height:1.65}.feature-points li:before{content:"";position:absolute;left:0;top:.7em;width:6px;height:6px;background:var(--pink);border-radius:50%}.feature small{margin-top:auto;padding-top:24px;color:var(--pink);font-size:8px;font-weight:800;letter-spacing:.12em}
-    .cta{position:relative;min-height:520px;display:flex;align-items:center;overflow:hidden}.cta>img{position:absolute;inset:0;height:100%;object-fit:cover;object-position:50% 55%;filter:saturate(.65) contrast(1.1)}.cta:after{content:"";position:absolute;inset:0;background:rgba(8,6,7,.68)}.cta-content{position:relative;z-index:2;padding:80px 0;text-align:center}.cta h2{max-width:1100px;margin:0 auto 26px;font-size:clamp(50px,9vw,128px);line-height:.86;letter-spacing:-.085em}.cta p:not(.kicker){max-width:600px;margin:0 auto 34px;color:rgba(247,242,239,.72)}.cta .hero-buttons{justify-content:center}
-
-    /* period plans */
-    .period-plans .program-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.period-plans .program{min-width:0;min-height:0;padding:0}.period-plans .program h3{margin:22px 0 15px;line-height:1.3}.period-tagline{display:block;margin-bottom:18px;color:var(--pink);font-size:clamp(18px,1.6vw,24px);line-height:1.8;text-wrap:balance}
-
-    .period-media{width:100%;aspect-ratio:16/10;min-height:0;flex-shrink:0;padding:0;display:grid;place-items:center;overflow:hidden;background:#0b080a;border:0;border-bottom:1px solid var(--line);cursor:zoom-in}.period-media img{height:100%;min-height:0;object-fit:contain}.period-copy{padding:26px;display:flex;flex:1;flex-direction:column}.period-copy p{margin-bottom:24px}.period-copy small{margin-top:auto}
-
-    /* inner pages */
-    .page-hero{padding:100px 0 70px;border-bottom:1px solid var(--line)}.page-meta{display:flex;justify-content:space-between;gap:30px;margin-bottom:68px;color:var(--muted);font-size:8px;font-weight:800;letter-spacing:.18em;text-transform:uppercase}.page-hero h1{max-width:1200px;margin:0;font-size:clamp(68px,12vw,176px);line-height:.78;letter-spacing:-.095em}.page-hero h1 span{color:var(--pink)}.page-bottom{display:grid;grid-template-columns:1fr 400px;gap:80px;align-items:end;margin-top:50px}.page-bottom span{color:var(--pink);font-size:12px;font-weight:800}.page-bottom p{margin:0;color:var(--muted);line-height:1.9}
-    .jobs{border-top:1px solid var(--line)}.job{min-height:148px;display:grid;grid-template-columns:86px 1fr 1fr;align-items:center;gap:30px;border-bottom:1px solid var(--line)}.job.has-image{grid-template-columns:86px minmax(220px,.75fr) 1fr 240px;min-height:210px}.job .no{color:var(--pink);font-size:10px;font-weight:800}.job h2{margin:0;font-size:clamp(26px,3vw,44px);letter-spacing:-.05em}.job p{margin:0;color:var(--muted);font-size:13px}.job-logo{width:100%;max-height:150px;object-fit:contain;filter:drop-shadow(0 0 22px rgba(244,167,185,.22))}.job-logo.cover{height:150px;max-height:none;object-fit:cover;border:1px solid var(--line)}.job-logo-group{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}.job-logo-group figure{margin:0;text-align:center}.job-logo-group img{width:100%;height:110px;object-fit:contain;filter:drop-shadow(0 0 18px rgba(244,167,185,.18))}.job-logo-group figcaption{margin-top:8px;color:var(--muted);font-size:10px;font-weight:700;letter-spacing:.12em}
-    .crime-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}.crime{min-height:285px;padding:33px;display:grid;grid-template-columns:58px 1fr;gap:25px;background:var(--panel)}.crime .no{color:var(--danger);font-size:10px;font-weight:800}.crime h2{margin:0 0 16px;font-size:28px;letter-spacing:-.04em}.crime p{margin:0;color:var(--muted);font-size:13px;line-height:1.85}.crime.has-image{padding:0;grid-template-rows:auto 1fr;gap:0}.crime-media{grid-column:1/3;aspect-ratio:16/9;padding:0;overflow:hidden;background:#0b080a;border:0;border-bottom:1px solid var(--line);cursor:zoom-in}.crime-media img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .6s var(--ease),filter .35s}.crime-media:hover img{transform:scale(1.025);filter:saturate(1.08)}.crime.has-image>.no{padding:28px 0 28px 28px}.crime.has-image>.crime-copy{padding:28px 28px 28px 0}
-    .guide-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:80px}.guide-intro{position:sticky;top:120px;height:max-content}.guide-intro h2{margin:0 0 22px;font-size:clamp(38px,5vw,70px);line-height:1;letter-spacing:-.065em}.guide-intro p{margin:0;color:var(--muted)}.steps{counter-reset:step;border-top:1px solid var(--line)}.step{position:relative;padding:34px 0 34px 80px;border-bottom:1px solid var(--line);counter-increment:step}.step:before{content:"0" counter(step);position:absolute;left:0;top:39px;color:var(--pink);font-size:10px;font-weight:800}.step h3{margin:0 0 12px;font-size:24px;letter-spacing:-.035em}.step p{margin:0;color:var(--muted);font-size:13px}.step a{display:inline-block;margin-top:14px;color:var(--pink);font-size:10px;font-weight:800;letter-spacing:.08em}.command{width:100%;margin-top:16px;padding:14px 15px;display:flex;justify-content:space-between;align-items:center;gap:16px;color:var(--ink);background:var(--panel);border:1px solid var(--line);font:12px ui-monospace,Consolas,monospace;text-align:left;cursor:pointer}.command span{color:var(--pink);font:800 8px "Noto Sans TC","Microsoft JhengHei",sans-serif;letter-spacing:.08em}
-    .specs{display:grid;grid-template-columns:1fr 1fr;gap:16px}.spec{padding:28px;background:var(--panel);border:1px solid var(--line)}.spec b{display:block;margin-bottom:22px;font-size:10px;letter-spacing:.12em}.spec ul{margin:0;padding:0;list-style:none;color:var(--muted);font-size:12px;line-height:2}.faq{border-top:1px solid var(--line)}.faq-item{border-bottom:1px solid var(--line)}.faq-q{width:100%;padding:24px 0;display:flex;justify-content:space-between;gap:24px;border:0;background:transparent;text-align:left;font-weight:700;cursor:pointer}.faq-q span:last-child{color:var(--pink);transition:transform .25s}.faq-a{max-height:0;overflow:hidden;transition:max-height .35s var(--ease)}.faq-a p{max-width:780px;margin:0;padding:0 0 28px;color:var(--muted);font-size:13px;line-height:1.9}.faq-item.open .faq-q span:last-child{transform:rotate(45deg)}.faq-item.open .faq-a{max-height:280px}
-    .gallery-bar{display:flex;justify-content:space-between;gap:24px;margin-bottom:34px;color:var(--muted);font-size:10px}.gallery{columns:3;column-gap:16px}.gallery-item{position:relative;break-inside:avoid;margin:0 0 16px;overflow:hidden;background:var(--panel);cursor:zoom-in}.gallery-item img{min-height:220px;object-fit:cover;filter:saturate(.72);transition:transform .65s var(--ease),filter .35s}.gallery-item:hover img{transform:scale(1.03);filter:saturate(1)}.gallery-item figcaption{position:absolute;inset:auto 0 0;padding:42px 18px 16px;background:linear-gradient(transparent,rgba(0,0,0,.8));font-size:9px;font-weight:600;letter-spacing:.04em;opacity:0;transform:translateY(10px);transition:.3s}.gallery-item:hover figcaption{opacity:1;transform:none}.gallery-pagination{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:40px;flex-wrap:wrap}.page-numbers{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap}.page-btn,.page-number{height:44px;min-width:44px;padding:0 14px;color:var(--ink);background:transparent;border:1px solid var(--line);font:inherit;font-size:9px;font-weight:800;letter-spacing:.08em;cursor:pointer;transition:.25s var(--ease)}.page-btn:hover:not(:disabled),.page-number:hover,.page-number.current{color:var(--bg);background:var(--pink);border-color:var(--pink)}.page-btn:disabled{opacity:.3;cursor:not-allowed}
-
-    /* overlays + footer */
-    .overlay{position:fixed;inset:0;z-index:350;display:none;align-items:center;justify-content:center;padding:24px;background:rgba(7,5,6,.9);backdrop-filter:blur(16px)}.overlay.open{display:flex;animation:fade .25s both}@keyframes fade{from{opacity:0}}.modal{width:min(560px,100%);background:var(--panel);border:1px solid var(--line-strong)}.modal-head{padding:19px 21px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}.modal-head small{color:var(--pink);font-size:8px;font-weight:800;letter-spacing:.16em}.close{width:38px;height:38px;border:1px solid var(--line);background:transparent;font-size:18px;cursor:pointer}.modal-body{padding:35px}.modal-body h2{margin:0 0 14px;font-size:36px;letter-spacing:-.05em}.modal-body>p{margin:0 0 27px;color:var(--muted);font-size:13px}.modal-actions{display:grid;gap:10px}.modal-actions .button{width:100%}.copy-hint{min-height:18px!important;margin:11px 0 0!important;color:var(--pink)!important;text-align:center;opacity:0;transition:.2s}.copy-hint.show{opacity:1}.lightbox{padding:34px}.lightbox-inner{position:relative;width:min(1300px,100%)}.lightbox img{max-height:82vh;object-fit:contain}.lightbox p{text-align:center;color:var(--muted);font-size:11px}.lightbox .close{position:absolute;right:0;top:-52px}.toast{position:fixed;right:24px;bottom:24px;z-index:500;padding:14px 18px;color:var(--bg);background:var(--pink);font-size:10px;font-weight:800;transform:translateY(100px);opacity:0;transition:.3s var(--ease)}.toast.show{transform:none;opacity:1}
-    .footer{border-top:1px solid var(--line)}.footer-main{padding:72px 0 44px;display:grid;grid-template-columns:1fr auto;align-items:end;gap:60px}.footer-word{margin:0;font-size:clamp(70px,13vw,185px);line-height:.72;letter-spacing:-.095em;white-space:nowrap}.footer-word span{color:var(--pink)}.footer-links{display:grid;gap:10px;min-width:170px}.footer-links a{color:var(--muted);font-size:10px;font-weight:700;letter-spacing:.08em}.footer-links a:hover{color:var(--pink)}.footer-bottom{padding:20px 0;display:flex;justify-content:space-between;gap:30px;border-top:1px solid var(--line);color:var(--muted);font-size:8px;font-weight:700;letter-spacing:.15em;text-transform:uppercase}
-
-    .partner-service{margin-top:16px;display:grid;grid-template-columns:1.15fr .85fr;gap:1px;background:var(--line);border:1px solid var(--line)}.partner-service-copy{padding:clamp(34px,5vw,70px);background:var(--panel)}.partner-service-copy h3{margin:0 0 22px;font-size:clamp(42px,5.8vw,82px);line-height:.95;letter-spacing:-.075em}.partner-service-copy h3 span{color:var(--pink)}.partner-service-copy>p:not(.kicker){max-width:720px;margin:0;color:var(--muted);font-size:14px;line-height:2}.partner-service-sets{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line)}.partner-service-set{min-height:260px;padding:32px;display:flex;flex-direction:column;justify-content:space-between;background:var(--bg)}.partner-service-set>span{color:var(--pink);font-size:12px;font-weight:900;letter-spacing:.16em}.partner-service-set strong{font-size:clamp(30px,4vw,56px);line-height:1;letter-spacing:-.06em}.partner-service-set small{color:var(--muted);font-size:10px;font-weight:700;letter-spacing:.12em}.partner-service-total{grid-column:1/3;padding:20px 32px;display:flex;justify-content:space-between;align-items:center;gap:20px;color:var(--bg);background:var(--pink);font-size:10px;font-weight:900;letter-spacing:.12em}.partner-service-total b{font-size:20px;letter-spacing:-.03em}
-    .partner-service-mark{min-height:360px;padding:clamp(32px,5vw,64px);display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;background:linear-gradient(145deg,#6441a5,#2b1745)}.partner-service-mark span,.partner-service-mark small{font-size:9px;font-weight:800;letter-spacing:.18em;text-transform:uppercase}.partner-service-mark strong{font-size:clamp(54px,7vw,106px);line-height:.78;letter-spacing:-.09em;word-break:break-word}.partner-service-mark small{align-self:flex-end;color:rgba(255,255,255,.65)}
-    .partner-benefit{margin-top:16px;padding:clamp(38px,6vw,86px);display:grid;grid-template-columns:minmax(0,1.15fr) minmax(280px,.85fr);align-items:end;gap:clamp(40px,8vw,120px);color:var(--bg);background:var(--pink)}.partner-benefit .kicker{color:#743348}.partner-benefit h3{margin:0;font-size:clamp(48px,6.3vw,92px);font-family:"Noto Serif TC","Microsoft JhengHei","PingFang TC",serif;font-weight:900;line-height:1.12;letter-spacing:.015em;white-space:nowrap}.partner-benefit h3 span{color:#6e3047;-webkit-text-stroke:0}.partner-benefit-copy p{margin:0 0 24px;color:rgba(16,13,15,.7);font-size:14px;line-height:1.95}.partner-benefit-copy strong{display:block;padding-top:22px;border-top:1px solid rgba(16,13,15,.25);font-size:11px;line-height:1.8;letter-spacing:.04em}
-    .partner-portfolio{margin-top:16px;padding:clamp(34px,5vw,70px);background:var(--panel);border:1px solid var(--line)}.partner-portfolio-head{margin-bottom:38px;display:grid;grid-template-columns:1fr minmax(250px,.55fr);align-items:end;gap:50px}.partner-portfolio-head h3{margin:0;font-size:clamp(42px,5vw,76px);line-height:.95;letter-spacing:-.07em}.partner-portfolio-head h3 span{color:var(--pink)}.partner-portfolio-head>p{margin:0;color:var(--muted);font-size:13px;line-height:1.9}.partner-samples{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.partner-pair{min-width:0;overflow:hidden;background:var(--bg);border:1px solid var(--line)}.partner-pair-media{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line)}.partner-sample{min-width:0;aspect-ratio:1/1;padding:0;overflow:hidden;background:#fff;border:0;cursor:zoom-in}.partner-sample img{height:100%;object-fit:contain;transition:transform .45s var(--ease)}.partner-sample:hover img{transform:scale(1.035)}.partner-pair-caption{padding:18px 20px;display:flex;justify-content:space-between;align-items:center;gap:20px}.partner-pair-caption b{font-size:11px;letter-spacing:.06em}.partner-pair-caption span{color:var(--pink);font-size:8px;font-weight:800;letter-spacing:.13em;text-transform:uppercase}
-    .display,.manifesto blockquote,.cast-copy h3,.partner-copy h2,.story-caption h3,.path h3,.ark-copy h2,.live-copy h2,.program h3,.feature h2,.job h2,.crime h2,.guide-intro h2,.step h3,.faq-q,.modal-body h2,.partner-service-copy h3,.partner-portfolio-head h3{font-family:"Noto Serif TC","Microsoft JhengHei","PingFang TC",serif;font-kerning:normal;letter-spacing:.015em}
-    h1,h2,h3,.faq-q>span:first-child{text-transform:uppercase}
-    @media(max-width:1100px){.shell{width:min(var(--max),calc(100% - 40px))}.nav{grid-template-columns:220px 1fr auto}.desktop-nav{gap:15px}.nav-link{font-size:9px}.hero-grid{grid-template-columns:1fr 280px;gap:30px}.section-head{gap:40px}.cast-grid{grid-template-columns:repeat(5,1fr)}.program-grid,.feature-grid{grid-template-columns:repeat(2,1fr)}}
-    @media(max-width:860px){.desktop-nav,.actions .nav-cta,.actions .support-cta{display:none}.nav{position:relative;grid-template-columns:1fr auto}.actions{display:block}.menu-btn{position:absolute;right:0;top:19px;display:grid!important;border-color:var(--pink)}.hero-grid{grid-template-columns:1fr;align-items:end;padding-top:170px}.live-card{display:none}.hero h1{font-size:clamp(78px,21vw,145px)}.hero-media:after{background:linear-gradient(0deg,rgba(10,7,9,.97),rgba(10,7,9,.62) 62%,rgba(10,7,9,.18))}.section-head,.manifesto,.guide-grid,.page-bottom,.ark-grid,.cast-stage,.partner-showcase{grid-template-columns:1fr;gap:35px}.cast-stage,.partner-showcase{gap:0}.cast-poster{border-right:0;border-bottom:1px solid var(--line)}.cast-grid{grid-template-columns:repeat(3,1fr)}.partner-logo-panel{min-height:470px}.partner-works{grid-template-columns:1fr 1fr;grid-template-rows:460px 300px 300px}.partner-work:first-child{grid-column:1/3;grid-row:auto}.ark-grid{padding:90px 0}.ark-logo-wrap{width:min(390px,80%);margin:auto}.support-grid{grid-template-columns:1fr}.support-mark{min-height:390px}.story-grid{grid-template-columns:1fr 1fr;grid-template-rows:500px 280px}.story-card:first-child{grid-column:1/3;grid-row:auto}.path{grid-template-columns:50px 1fr 40px;padding:24px 0}.path p{grid-column:2/4}.live-inner{grid-template-columns:1fr}.live-copy{padding-right:0}.job,.job.has-image{grid-template-columns:60px 1fr;padding:24px 0}.job p,.job.has-image p{grid-column:2}.job-logo{grid-column:2;width:min(320px,100%);max-height:130px}.job-logo.cover{height:130px}.job-logo-group{grid-column:2;width:min(320px,100%)}.guide-intro{position:static}.gallery{columns:2}}
-    @media(max-width:600px){.shell{width:calc(100% - 32px)}.nav{min-height:72px}.menu-btn{top:13px}.mobile-menu{inset:72px 0 0;padding-left:16px;padding-right:16px}.brand img{width:46px;height:46px}.brand-type b{font-size:18px}.hero,.hero-grid{min-height:calc(100svh - 72px)}.hero-grid{padding:120px 0 34px}.hero h1{font-size:clamp(60px,18vw,88px);margin-bottom:24px}.hero-copy>p:not(.eyebrow){font-size:14px}.hero-buttons{display:grid;width:100%}.button{width:100%}.section{padding:76px 0}.section-head{margin-bottom:42px}.display{font-size:47px}.data-grid{grid-template-columns:1fr}.data-cell{min-height:150px}.cast-copy{padding:30px 24px}.cast-copy h3{font-size:43px}.cast-grid{grid-template-columns:repeat(2,1fr)}.partner-logo-panel{min-height:340px;padding:40px 22px}.partner-copy{padding:38px 24px}.partner-copy h2{font-size:43px}.partner-works{grid-template-columns:1fr;grid-template-rows:none}.partner-work,.partner-work:first-child{grid-column:auto;grid-row:auto;height:330px}.story-grid{grid-template-columns:1fr;grid-template-rows:repeat(3,330px)}.story-card:first-child{grid-column:auto}.path{grid-template-columns:38px 1fr 32px;gap:12px}.path:hover{padding-left:8px;padding-right:8px}.support-section{padding:76px 0}.support-copy{padding:38px 24px}.support-copy h2{font-size:52px}.support-paypal{width:100%}.support-mark{min-height:310px;padding:34px 24px}.support-mark strong{font-size:86px}.console,.specs{grid-template-columns:1fr}.console-cell{min-height:160px}.program-grid,.feature-grid,.crime-grid{grid-template-columns:1fr}.program,.feature{min-height:300px}.page-hero{padding:72px 0 50px}.page-meta{margin-bottom:48px}.page-hero h1{font-size:66px}.page-bottom{margin-top:36px}.crime{grid-template-columns:40px 1fr;padding:26px 21px}.step{padding-left:50px}.gallery{columns:1}.gallery-item figcaption{opacity:1;transform:none}.footer-main{grid-template-columns:1fr}.footer-bottom{flex-direction:column}.modal-body{padding:26px 21px}.lightbox{padding:16px}}
-    @media(max-width:860px){.partner-service{grid-template-columns:1fr}.partner-service-sets{min-height:0}.partner-service-mark{min-height:300px}.partner-benefit,.partner-portfolio-head{grid-template-columns:1fr;align-items:start}.partner-samples{grid-template-columns:1fr}}
-    @media(max-width:600px){.partner-service-copy{padding:34px 24px}.partner-service-set{min-height:210px;padding:24px}.partner-service-total{padding:18px 24px}.partner-portfolio{padding:34px 24px}.partner-portfolio-head{gap:20px}.partner-samples{gap:7px}}
-    @media(max-width:1100px){.period-plans .program-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-    @media(max-width:600px){.period-plans .program-grid{grid-template-columns:1fr}}
-    @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}.reveal{opacity:1;transform:none}}
-  </style>
-</head>
-<body>
-  <a class="skip" href="#main">跳到主要內容</a><div class="grain" aria-hidden="true"></div><div class="progress" id="progress"></div>
-  <header class="header">
-    <div class="shell nav">
-      <a class="brand" href="#home" data-route="home" aria-label="MOCHI NEW ERA 首頁"><img src="./assets/mochi-new-era-logo.png" alt="MOCHI NEW ERA"><span class="brand-type"><b>NEW ERA</b><small>BY ARK PROJECT</small></span></a>
-      <nav class="desktop-nav" aria-label="主要導覽"><a class="nav-link" href="#features" data-route="features">城市體驗</a><a class="nav-link" href="#jobs" data-route="jobs">職業人生</a><a class="nav-link" href="#crime" data-route="crime">地下世界</a><a class="nav-link" href="#guide" data-route="guide">新手加入</a><a class="nav-link" href="#gallery" data-route="gallery">城市影像</a><a class="nav-link" href="#partners" data-route="partners">合作夥伴</a></nav>
-      <div class="actions"><a class="support-cta" href="https://www.paypal.com/paypalme/strawberrytown" target="_blank" rel="noopener noreferrer">贊助我們</a><a class="nav-cta" href="https://discord.gg/GF54979JNR" target="_blank" rel="noopener">Join Discord ↗</a><button class="menu-btn" id="menuBtn" type="button" aria-label="開啟導覽" aria-expanded="false"><span class="menu-lines"></span></button></div>
-    </div>
-  </header>
-  <nav class="mobile-menu" id="mobileMenu" aria-hidden="true"><a href="#home" data-route="home">首頁</a><a href="#features" data-route="features">城市體驗</a><a href="#jobs" data-route="jobs">職業人生</a><a href="#crime" data-route="crime">地下世界</a><a href="#guide" data-route="guide">新手加入</a><a href="#gallery" data-route="gallery">城市影像</a><a href="#partners" data-route="partners">合作夥伴</a><div class="menu-foot"><a class="button outline" href="https://www.paypal.com/paypalme/strawberrytown" target="_blank" rel="noopener noreferrer">贊助我們 ↗</a><a class="button" href="https://discord.gg/GF54979JNR" target="_blank" rel="noopener">加入 Discord ↗</a></div></nav>
-
-  <main id="main">
-    <div class="page active" id="page-home" data-page="home">
-      <section class="hero">
-        <div class="hero-media"><img src="./assets/site/city-event-plaza.png" alt="NEW ERA 城市活動廣場" fetchpriority="high"></div>
-        <div class="shell hero-grid">
-          <div class="hero-copy"><p class="eyebrow">ARK PROJECT PRESENTS · 100% ROLEPLAY</p><h1>NEW <span>ERA</span></h1><p>不是重來一次，而是活出另一種可能。<br>在一座重視角色、關係與長線故事的城市，寫下你的新世代。</p><div class="hero-buttons"><button class="button" type="button" data-connect>立即進入城市 ↗</button><a class="button outline" href="#features" data-route="features">探索 NEW ERA →</a></div></div>
-          <aside class="live-card"><div class="live-row"><span class="live-state"><i class="dot" data-dot></i><span data-status>讀取中</span></span><small>Live status</small></div><div class="player"><strong data-players>--</strong><span>位市民在線／<span data-max>50</span> 席</span></div><div class="mini-data"><div><small>Open hours</small><b>15:00—06:00</b></div><div><small>Roleplay</small><b>100% RP</b></div></div></aside>
-          <span class="side-label">EST. 2026 · TAIWAN</span>
+<html lang="zh-Hant-TW">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0d0c15" />
+    <meta
+      name="description"
+      content="麻糬新紀元 NEW ERA，ARK PROJECT 打造的台灣 FiveM 角色扮演城市。探索城市生活、職業與玩家故事，查看新手指南、加入 Discord 或直接連線。"
+    />
+    <meta property="og:title" content="麻糬新紀元 NEW ERA｜FiveM 台灣角色扮演" />
+    <meta property="og:description" content="從第一份工作到第一群朋友，來麻糬新紀元寫下你的城市故事。" />
+    <meta property="og:locale" content="zh_TW" />
+    <title>麻糬新紀元 NEW ERA｜FiveM 台灣角色扮演</title>
+    <link rel="icon" href="./assets/web/mochi-new-era-logo.webp" />
+    <link rel="stylesheet" href="./site.css" />
+    <script src="./site.js" defer></script>
+  </head>
+  <body>
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      width="0"
+      height="0"
+      aria-hidden="true"
+      style="position: absolute"
+    >
+      <symbol id="discord" viewBox="0 0 24 24">
+        <path
+          fill="currentColor"
+          stroke="none"
+          fill-rule="evenodd"
+          d="M20.2 4.7a19 19 0 0 0-4.7-1.5l-.6 1.3c-2-.3-3.8-.3-5.8 0l-.6-1.3a19 19 0 0 0-4.7 1.5C.8 9.3 0 13.6.5 17.7a19 19 0 0 0 5.7 3l1.2-1.9a13 13 0 0 1-1.9-1l.5-.4a14.2 14.2 0 0 0 12 0l.5.4a13 13 0 0 1-1.9 1l1.2 1.9a19 19 0 0 0 5.7-3c.5-4.1-.3-8.4-3.3-13Zm-12 10.5a2.1 2.4 0 1 1 .01 0Zm7.6 0a2.1 2.4 0 1 1 .01 0Z"
+        />
+      </symbol>
+      <symbol id="play" viewBox="0 0 24 24">
+        <path
+          d="M6 4.7Q6 2.6 8 3.8L20 11Q21.6 12 20 13L8 20.2Q6 21.4 6 19.3Z"
+          fill="currentColor"
+          stroke="none"
+        />
+      </symbol>
+      <symbol id="book" viewBox="0 0 24 24">
+        <path d="M12 6c-3-2-6-2-10-2v14q6 0 10 2 4-2 10-2V4q-6 0-10 2v14" />
+      </symbol>
+      <symbol id="clock" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="9.5" />
+        <path d="M12 6.5V12l3.5 2.2" />
+      </symbol>
+      <symbol id="people" viewBox="0 0 24 24">
+        <circle cx="9" cy="8" r="3.5" />
+        <path d="M2 20v-1q0-5 7-5t7 5v1m0-15q6 3 0 6.5m2 3q4 1 4 5" />
+      </symbol>
+      <symbol id="pin" viewBox="0 0 24 24">
+        <path d="M20 10q0 4-8 12-8-8-8-12a8 8 0 1 1 16 0" />
+        <circle cx="12" cy="10" r="2.5" />
+      </symbol>
+      <symbol id="left" viewBox="0 0 24 24"><path d="m14 6-6 6 6 6" /></symbol>
+      <symbol id="right" viewBox="0 0 24 24"><path d="m10 6 6 6-6 6" /></symbol>
+      <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7" /></symbol>
+      <symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13" /></symbol>
+      <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18" /></symbol>
+      <symbol id="shine" viewBox="0 0 46 44">
+        <path
+          fill="currentColor"
+          stroke="none"
+          d="M17 5Q19 21 34 24 19 26 17 43 15 26 0 24 15 21 17 5ZM36 0Q37 8 45 9 37 10 36 19 35 10 27 9 35 8 36 0Z"
+        />
+      </symbol>
+    </svg>
+    <a class="skip" href="#main">跳到主要內容</a>
+    <header class="header">
+      <div class="shell nav">
+        <a class="brand" href="#home" aria-label="麻糬新紀元首頁">
+          <img width="56" height="56" src="./assets/web/mochi-new-era-logo.webp" alt="" />
+          <span>NEW ERA<small>BY ARK PROJECT</small></span>
+        </a>
+        <nav class="links" id="menu" aria-label="主要導覽">
+          <a href="#home" aria-current="page">首頁</a>
+          <a href="#features">城市體驗</a>
+          <a href="#jobs">職業人生</a>
+          <a href="#crime">地下世界</a>
+          <a href="#guide">新手指南</a>
+          <a href="#gallery">城市影像</a>
+          <a href="#partners">合作夥伴</a>
+          <a
+            class="support-link"
+            href="https://www.paypal.com/paypalme/strawberrytown"
+            target="_blank"
+            rel="noopener noreferrer"
+            ><svg aria-hidden="true" class="icon" viewBox="0 0 24 24">
+              <path
+                d="M20.8 5.7a5.6 5.6 0 0 0-8 0L12 6.6l-.9-.9a5.6 5.6 0 0 0-8 8L12 22l8.8-8.3a5.6 5.6 0 0 0 0-8Z"
+              /></svg
+            >贊助我們</a
+          >
+        </nav>
+        <a class="discord" href="https://discord.gg/GF54979JNR" target="_blank" rel="noopener"
+          ><svg aria-hidden="true" class="icon discord-icon"><use href="#discord"></use></svg> Discord
+          <svg aria-hidden="true" class="icon out-icon"><use href="#out"></use></svg
+        ></a>
+        <button type="button" id="menuBtn" aria-controls="menu" aria-expanded="false" aria-label="開啟導覽">
+          <span></span>
+        </button>
+      </div>
+    </header>
+    <main id="main" tabindex="-1">
+      <section class="page" id="page-home" data-page="home">
+        <div class="hero" aria-label="麻糬新紀元">
+          <picture class="scene">
+            <source media="(max-width: 650px)" srcset="./assets/web/site/peak-towers-small.webp" />
+            <img
+              id="backdrop"
+              src="./assets/web/site/peak-towers.webp"
+              alt="新紀元夜景，月光下的雙子塔與市中心"
+              fetchpriority="high"
+            />
+          </picture>
+          <div class="shell hero-inner">
+            <div class="intro">
+              <p class="eyebrow">MOCHI <i></i> FIVEM ROLEPLAY</p>
+              <h1 aria-label="NEW ERA">
+                NEW <span>ERA</span
+                ><svg aria-hidden="true" class="icon shine-icon"><use href="#shine"></use></svg>
+              </h1>
+              <h2>麻糬新紀元</h2>
+              <p class="lead">從一場偶遇、一份工作，到一群老朋友。<br />在這座城市，寫下屬於你的故事。</p>
+              <div class="actions">
+                <button class="button primary" type="button" data-connect>
+                  <svg aria-hidden="true" class="icon play-icon"><use href="#play"></use></svg> 立即進城
+                </button>
+                <a class="button" href="#guide"
+                  ><svg aria-hidden="true" class="icon book-icon"><use href="#book"></use></svg> 新手指南</a
+                >
+              </div>
+            </div>
+            <div class="hero-bottom">
+              <div class="server" aria-label="伺服器資訊">
+                <span class="status" role="status"><i id="dot"></i><span id="state">查詢中</span></span>
+                <span
+                  ><svg aria-hidden="true" class="icon people-icon"><use href="#people"></use></svg
+                  ><span
+                    ><b id="players">—</b> / <span id="max">50</span> <span class="unit">人在線</span></span
+                  ></span
+                >
+                <span title="開放時間（台灣時間）"
+                  ><svg aria-hidden="true" class="icon clock-icon"><use href="#clock"></use></svg>
+                  <span><span class="unit">開放時間　</span>15:00 – 06:00</span></span
+                >
+              </div>
+              <div class="scenes" role="group" aria-label="切換城市風景">
+                <span class="place" aria-live="polite"
+                  ><svg aria-hidden="true" class="icon pin-icon"><use href="#pin"></use></svg
+                  ><span id="locationName">巔峰雙塔</span></span
+                >
+                <div class="tracks" aria-hidden="true">
+                  <span class="current"></span><span></span><span></span>
+                </div>
+                <button class="circle" type="button" data-scene="-1" aria-label="上一個景點">
+                  <svg aria-hidden="true" class="icon left-icon"><use href="#left"></use></svg>
+                </button>
+                <button class="circle" type="button" data-scene="1" aria-label="下一個景點">
+                  <svg aria-hidden="true" class="icon right-icon"><use href="#right"></use></svg>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <section class="shell section">
+          <p class="kicker">Explore the city</p>
+          <h2>今天想過什麼樣的生活</h2>
+          <div class="paths">
+            <a href="#features"
+              ><img loading="lazy" src="./assets/web/album/08.webp" alt="熱氣球俯瞰城市" />
+              <div>
+                <small>01 / CITY LIFE</small>
+                <h3>
+                  城市體驗 <svg aria-hidden="true" class="icon arrow-icon"><use href="#arrow"></use></svg>
+                </h3>
+                <p>揪朋友玩狼人殺，看看自己的生活排名。</p>
+              </div></a
+            >
+            <a href="#jobs"
+              ><img loading="lazy" src="./assets/web/site/summer-auto-exterior.webp" alt="夕陽下的車廠" />
+              <div>
+                <small>02 / CAREERS</small>
+                <h3>
+                  職業人生 <svg aria-hidden="true" class="icon arrow-icon"><use href="#arrow"></use></svg>
+                </h3>
+                <p>出勤巡邏、修車，或在海邊接待旅客。</p>
+              </div></a
+            >
+            <a href="#crime"
+              ><img loading="lazy" src="./assets/web/crime/gang-territory.webp" alt="眺望夕陽的幫派成員" />
+              <div>
+                <small>03 / AFTER DARK</small>
+                <h3>
+                  地下世界 <svg aria-hidden="true" class="icon arrow-icon"><use href="#arrow"></use></svg>
+                </h3>
+                <p>打聽消息，和夥伴一起面對地盤爭奪。</p>
+              </div></a
+            >
+          </div>
+        </section>
+        <section class="getting-started">
+          <div class="shell split section">
+            <div>
+              <p class="kicker">First steps</p>
+              <h2>第一次來麻糬</h2>
+              <p>先在 Discord 認識這座城市，再到電腦上啟動 FiveM。</p>
+              <a href="#guide" class="more"
+                >查看完整指南與常見問題
+                <svg aria-hidden="true" class="icon arrow-icon"><use href="#arrow"></use></svg
+              ></a>
+            </div>
+            <ol class="quick">
+              <li>
+                <a href="https://discord.gg/GF54979JNR" target="_blank" rel="noopener"
+                  ><span>加入 Discord<small>完成身分驗證，閱讀城市規章。</small></span
+                  ><svg aria-hidden="true" class="icon out-icon"><use href="#out"></use></svg
+                ></a>
+              </li>
+              <li>
+                <a href="https://fivem.net/" target="_blank" rel="noopener"
+                  ><span>準備 GTA V 與 FiveM<small>先開啟一次 GTA V，再安裝 FiveM。</small></span
+                  ><svg aria-hidden="true" class="icon out-icon"><use href="#out"></use></svg
+                ></a>
+              </li>
+              <li>
+                <button type="button" data-connect>
+                  <span>連線並建立角色<small>想好角色的名字和來這裡的理由。</small></span
+                  ><svg aria-hidden="true" class="icon arrow-icon"><use href="#arrow"></use></svg>
+                </button>
+              </li>
+            </ol>
+          </div>
+        </section>
+        <section class="shell section">
+          <p class="kicker">Season cast</p>
+          <div class="section-title">
+            <h2>本季出演陣容</h2>
+            <button
+              class="more"
+              type="button"
+              data-lightbox-src="./assets/streamers/season-cast.jpg"
+              data-lightbox-title="NEW ERA 本季出演陣容"
+            >
+              全員海報 <svg aria-hidden="true" class="icon out-icon"><use href="#out"></use></svg>
+            </button>
+          </div>
+          <div class="cast" aria-label="本季角色視覺">
+            <button
+              class="cast-card"
+              type="button"
+              data-lightbox-src="./assets/streamers/cast-01.jpg"
+              data-lightbox-title="本季出演角色 01"
+            >
+              <img src="./assets/web/streamers/cast-01.webp" alt="本季出演角色 01" loading="lazy" /><span
+                >CAST 01</span
+              >
+            </button>
+            <button
+              class="cast-card"
+              type="button"
+              data-lightbox-src="./assets/streamers/cast-02.jpg"
+              data-lightbox-title="本季出演角色 02"
+            >
+              <img src="./assets/web/streamers/cast-02.webp" alt="本季出演角色 02" loading="lazy" /><span
+                >CAST 02</span
+              >
+            </button>
+            <button
+              class="cast-card"
+              type="button"
+              data-lightbox-src="./assets/streamers/cast-03.png"
+              data-lightbox-title="本季出演角色 03"
+            >
+              <img src="./assets/web/streamers/cast-03.webp" alt="本季出演角色 03" loading="lazy" /><span
+                >CAST 03</span
+              >
+            </button>
+            <button
+              class="cast-card"
+              type="button"
+              data-lightbox-src="./assets/streamers/cast-04.jpg"
+              data-lightbox-title="本季出演角色 04"
+            >
+              <img src="./assets/web/streamers/cast-04.webp" alt="本季出演角色 04" loading="lazy" /><span
+                >CAST 04</span
+              >
+            </button>
+            <button
+              class="cast-card"
+              type="button"
+              data-lightbox-src="./assets/streamers/cast-05.jpg"
+              data-lightbox-title="本季出演角色 05"
+            >
+              <img src="./assets/web/streamers/cast-05.webp" alt="本季出演角色 05" loading="lazy" /><span
+                >CAST 05</span
+              >
+            </button>
+            <button
+              class="cast-card"
+              type="button"
+              data-lightbox-src="./assets/streamers/cast-06.jpg"
+              data-lightbox-title="本季出演角色 06"
+            >
+              <img src="./assets/web/streamers/cast-06.webp" alt="本季出演角色 06" loading="lazy" /><span
+                >CAST 06</span
+              >
+            </button>
+            <button
+              class="cast-card"
+              type="button"
+              data-lightbox-src="./assets/streamers/cast-07.png"
+              data-lightbox-title="貓神"
+            >
+              <img src="./assets/web/streamers/cast-07.webp" alt="貓神角色視覺" loading="lazy" /><span
+                >CAST 07</span
+              >
+            </button>
+            <button
+              class="cast-card"
+              type="button"
+              data-lightbox-src="./assets/streamers/cast-08.jpg"
+              data-lightbox-title="本季出演角色 08"
+            >
+              <img src="./assets/web/streamers/cast-08.webp" alt="本季出演角色 08" loading="lazy" /><span
+                >CAST 08</span
+              >
+            </button>
+            <button
+              class="cast-card"
+              type="button"
+              data-lightbox-src="./assets/streamers/cast-09.jpg"
+              data-lightbox-title="本季出演角色 09"
+            >
+              <img src="./assets/web/streamers/cast-09.webp" alt="本季出演角色 09" loading="lazy" /><span
+                >CAST 09</span
+              >
+            </button>
+          </div>
+        </section>
+        <section class="shell section frames">
+          <p class="kicker">City frames</p>
+          <div class="section-title">
+            <h2>城市影像</h2>
+            <a href="#gallery" class="more"
+              >打開相簿 <svg aria-hidden="true" class="icon arrow-icon"><use href="#arrow"></use></svg
+            ></a>
+          </div>
+          <div class="photos">
+            <button type="button" data-album="69">
+              <img loading="lazy" src="./assets/web/album/69.webp" alt="日落時分的山上營火" />
+            </button>
+            <button type="button" data-album="40">
+              <img loading="lazy" src="./assets/web/album/40.webp" alt="冬季聚會" />
+            </button>
+            <button type="button" data-album="33">
+              <img loading="lazy" src="./assets/web/album/33.webp" alt="街上的大合照" />
+            </button>
+          </div>
+        </section>
+        <section class="shell section frames" id="period-plans" aria-labelledby="period-plans-title">
+          <p class="kicker">Special chapters</p>
+          <h2 id="period-plans-title">期間企劃</h2>
+          <p class="plans-intro">
+            和熟悉的夥伴換個世界，試試不同的人生。以下為企劃方向，實際內容與開放時間以官方公告為準。
+          </p>
+          <div class="plans">
+            <article class="plan">
+              <button
+                class="media"
+                type="button"
+                data-lightbox-src="./assets/period-plans/01-school.png"
+                data-lightbox-title="校園生活"
+                aria-label="放大查看校園生活圖片"
+              >
+                <img
+                  src="./assets/web/period-plans/01-school.webp"
+                  alt="校園體育館與籃球場"
+                  width="1920"
+                  height="1021"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </button>
+              <div class="period-copy">
+                <span aria-hidden="true">01</span>
+                <h3>校園生活</h3>
+                <p>以課堂、社團與放學後的日常為舞台，從同窗相遇到友情磨合，一起寫下角色的青春篇章。</p>
+                <small>青春日常 · 角色關係</small>
+              </div>
+            </article>
+            <article class="plan">
+              <button
+                class="media"
+                type="button"
+                data-lightbox-src="./assets/period-plans/02-magic.png"
+                data-lightbox-title="魔法學院"
+                aria-label="放大查看魔法學院圖片"
+              >
+                <img
+                  src="./assets/web/period-plans/02-magic.webp"
+                  alt="雪地中的魔法學院城堡與圓形廣場"
+                  width="2048"
+                  height="1152"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </button>
+              <div class="period-copy">
+                <span aria-hidden="true">02</span>
+                <h3>魔法學院</h3>
+                <p>走進魔法學院的想像世界，在學習、探索與夥伴合作中，尋找每個角色獨有的成長故事。</p>
+                <small>奇幻探索 · 夥伴成長</small>
+              </div>
+            </article>
+            <article class="plan">
+              <button
+                class="media"
+                type="button"
+                data-lightbox-src="./assets/period-plans/03-zombie.png"
+                data-lightbox-title="殭屍生存"
+                aria-label="放大查看殭屍生存圖片"
+              >
+                <img
+                  src="./assets/web/period-plans/03-zombie.webp"
+                  alt="末日荒地上的飛機殘骸"
+                  width="1024"
+                  height="417"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </button>
+              <div class="period-copy">
+                <span aria-hidden="true">03</span>
+                <h3>殭屍生存</h3>
+                <p>以殭屍危機下的生存為題，在資源有限的環境裡，探索互信、分工與人性的選擇。</p>
+                <small>末日生存 · 團隊互信</small>
+              </div>
+            </article>
+            <article class="plan">
+              <button
+                class="media"
+                type="button"
+                data-lightbox-src="./assets/period-plans/04-disaster.png"
+                data-lightbox-title="天災求生"
+                aria-label="放大查看天災求生圖片"
+              >
+                <img
+                  src="./assets/web/period-plans/04-disaster.webp"
+                  alt="龍捲風掠過房屋與鄉野"
+                  width="1200"
+                  height="1198"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </button>
+              <div class="period-copy">
+                <span aria-hidden="true">04</span>
+                <h3>天災求生</h3>
+                <p>面對突如其來的災變，從互相救援到重建日常，讓合作與抉擇成為故事的核心。</p>
+                <small>災變應對 · 合作重建</small>
+              </div>
+            </article>
+            <article class="plan">
+              <button
+                class="media"
+                type="button"
+                data-lightbox-src="./assets/period-plans/05-ranch.png"
+                data-lightbox-title="牧場動物 RP"
+                aria-label="放大查看牧場動物 RP圖片"
+              >
+                <img
+                  src="./assets/web/period-plans/05-ranch.webp"
+                  alt="綠地牧場中的乳牛"
+                  width="1200"
+                  height="740"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </button>
+              <div class="period-copy">
+                <span aria-hidden="true">05</span>
+                <h3>牧場動物 RP</h3>
+                <p>從牧場動物的視角出發，用不同於人類的角色互動，營造輕鬆、療癒又充滿想像的牧場日常。</p>
+                <small>動物視角 · 療癒日常</small>
+              </div>
+            </article>
+            <article class="plan">
+              <button
+                class="media"
+                type="button"
+                data-lightbox-src="./assets/period-plans/06-lab-maze.png"
+                data-lightbox-title="實驗室逃離"
+                aria-label="放大查看實驗室逃離圖片"
+              >
+                <img
+                  src="./assets/web/period-plans/06-lab-maze.webp"
+                  alt="高牆環繞的大型迷宮"
+                  width="2048"
+                  height="1088"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </button>
+              <div class="period-copy">
+                <span aria-hidden="true">06</span>
+                <h3>實驗室逃離</h3>
+                <p>以神祕實驗室為背景，圍繞線索、未知與彼此的信任，共同構想尋找出口的逃離故事。</p>
+                <small>懸疑探索 · 合作逃離</small>
+              </div>
+            </article>
+            <article class="plan">
+              <button
+                class="media"
+                type="button"
+                data-lightbox-src="./assets/period-plans/07-prison.png"
+                data-lightbox-title="監獄風雲"
+                aria-label="放大查看監獄風雲圖片"
+              >
+                <img
+                  src="./assets/web/period-plans/07-prison.webp"
+                  alt="雙層牢房與監獄走廊"
+                  width="750"
+                  height="750"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </button>
+              <div class="period-copy">
+                <span aria-hidden="true">07</span>
+                <h3>監獄風雲</h3>
+                <p>在高牆之內展開角色故事，從日常相處到立場衝突，探索秩序、關係與自由的界線。</p>
+                <small>高牆人生 · 立場抉擇</small>
+              </div>
+            </article>
+            <article class="plan">
+              <button
+                class="media"
+                type="button"
+                data-lightbox-src="./assets/period-plans/08-hualuowugui.png"
+                data-lightbox-title="花落無歸"
+                aria-label="放大查看花落無歸圖片"
+              >
+                <img
+                  src="./assets/web/period-plans/08-hualuowugui.webp"
+                  alt="黑色背景前盛開的紅色彼岸花"
+                  width="1308"
+                  height="736"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </button>
+              <div class="period-copy">
+                <span aria-hidden="true">08</span>
+                <h3>花落無歸</h3>
+                <p>企劃內容敬請期待</p>
+              </div>
+            </article>
+          </div>
+        </section>
+        <section class="about">
+          <div class="shell section">
+            <img
+              src="./assets/web/ark-project.webp"
+              loading="lazy"
+              width="144"
+              height="144"
+              alt="ARK PROJECT"
+            />
+            <div>
+              <p class="kicker">100% Roleplay</p>
+              <h2>關於 ARK PROJECT</h2>
+              <p>
+                麻糬新紀元由 ARK PROJECT
+                企劃與營運。我們重視角色之間的關係，也相信一次臨時的兜風，就能成為一段長久友誼的起點。
+              </p>
+              <a class="more" href="https://arkprojecttw.com/" target="_blank" rel="noopener noreferrer"
+                >ARK PROJECT 官網 <svg aria-hidden="true" class="icon out-icon"><use href="#out"></use></svg
+              ></a>
+            </div>
+          </div>
+        </section>
+        <section class="shell support" aria-labelledby="support-title">
+          <div>
+            <p class="kicker">Support New Era</p>
+            <h2 id="support-title">贊助我們</h2>
+            <p>每一份支持都能幫助團隊維護城市、製作新內容與舉辦活動。</p>
+            <p class="support-note">
+              贊助完全自願，不影響遊戲內權利、角色待遇或審核結果。付款在 PayPal
+              完成，本站不會收集信用卡或付款資料。
+            </p>
+          </div>
+          <a
+            class="button primary"
+            href="https://www.paypal.com/paypalme/strawberrytown"
+            target="_blank"
+            rel="noopener noreferrer"
+            >前往 PayPal 贊助 <svg aria-hidden="true" class="icon out-icon"><use href="#out"></use></svg
+          ></a>
+        </section>
+      </section>
+      <section class="page shell inner" id="page-features" data-page="features" hidden>
+        <div class="page-title">
+          <p class="kicker">City life</p>
+          <h1>城市體驗</h1>
+          <p>一個人時，去街角看看浪浪。朋友都到了，就揪一桌狼人殺。</p>
+        </div>
+        <div class="feature-grid">
+          <article class="feature preview">
+            <button
+              class="media"
+              type="button"
+              data-lightbox-src="./assets/web/previews/wolf.webp"
+              data-lightbox-title="麻糬狼人殺介面預覽"
+              aria-label="放大麻糬狼人殺介面"
+            >
+              <img src="./assets/web/previews/wolf.webp" alt="麻糬狼人殺開房畫面" loading="lazy" />
+            </button>
+            <div>
+              <small>玩法預覽 / PARTY GAME</small>
+              <h2>麻糬狼人殺</h2>
+              <p>昨晚誰說自己是預言家？記住每個人的說法，白天投票時就有線索了。</p>
+              <ul>
+                <li>找齊 6 至 15 人，房主邀請身邊的朋友</li>
+                <li>按 F2 選「休閒遊戲」裡的「狼人殺」，或輸入 /wolf</li>
+                <li>全員準備後開局，依照自己的角色牌行動</li>
+              </ul>
+            </div>
+          </article>
+          <article class="feature preview">
+            <button
+              class="media"
+              type="button"
+              data-lightbox-src="./assets/web/previews/honors.webp"
+              data-lightbox-title="我的榮耀介面預覽，畫面為範例成績"
+              aria-label="放大我的榮耀介面"
+            >
+              <img src="./assets/web/previews/honors.webp" alt="我的榮耀範例成績與獎牌" loading="lazy" />
+            </button>
+            <div>
+              <small>玩法預覽 / RANKINGS</small>
+              <h2>麻糬排行榜與我的榮耀</h2>
+              <p>想知道生活等級還差多少經驗就能追上前一名？打開排行榜，就能看看這週的努力讓你走了多遠。</p>
+              <ul>
+                <li>按 F2 點「排行榜」獎盃，或輸入 /mochirank</li>
+                <li>切換生活等級、採集、製作和其他榜單</li>
+                <li>到「我的榮耀」查看個人最佳名次與獎牌</li>
+              </ul>
+            </div>
+          </article>
+          <article class="feature">
+            <button
+              type="button"
+              class="media"
+              data-lightbox-src="./assets/features/player-center.png"
+              data-lightbox-title="Mochi 玩家中心"
+              aria-label="放大查看Mochi 玩家中心"
+            >
+              <img src="./assets/web/features/player-center.webp" alt="Mochi 玩家中心" loading="lazy" />
+            </button>
+            <div>
+              <small>PLAYER HUB / PROGRESSION</small>
+              <h2>Mochi 玩家中心</h2>
+              <p>
+                整合任務、活動與獎勵的成長中樞。無論日常 RP、工作或探索城市，每一步都會累積成角色的長期紀錄。
+              </p>
+              <ul>
+                <li>完成每日、每週與職業任務</li>
+                <li>累積 Mochi Point 與角色經驗</li>
+                <li>解鎖 Mochi Pass、成就徽章及專屬商店</li>
+              </ul>
+            </div>
+          </article>
+          <article class="feature">
+            <button
+              type="button"
+              class="media"
+              data-lightbox-src="./assets/features/casino.png"
+              data-lightbox-title="Mochi 賭場"
+              aria-label="放大查看Mochi 賭場"
+            >
+              <img src="./assets/web/features/casino.webp" alt="Mochi 賭場" loading="lazy" />
+            </button>
+            <div>
+              <small>FRI "17":00 — SAT "06":00</small>
+              <h2>Mochi 賭場</h2>
+              <p>每週五夜晚開放的西海岸娛樂空間。可以試手氣、挑戰牌桌，或單純和朋友一起度過週末。</p>
+              <ul>
+                <li>籌碼購買與兌換、老虎機、二十一點</li>
+                <li>幸運轉盤、輪盤遊戲與賭場商店</li>
+                <li>每週五 "17":00 至週六 "06":00 開放</li>
+              </ul>
+            </div>
+          </article>
+          <article class="feature">
+            <button
+              type="button"
+              class="media"
+              data-lightbox-src="./assets/features/city-council.png"
+              data-lightbox-title="NEW ERA 市議大會"
+              aria-label="放大查看NEW ERA 市議大會"
+            >
+              <img src="./assets/web/features/city-council.webp" alt="NEW ERA 市議大會" loading="lazy" />
+            </button>
+            <div>
+              <small>MONTHLY / PUBLIC FORUM</small>
+              <h2>NEW ERA 市議大會</h2>
+              <p>
+                讓城市意見被整理、被聽見，也能被公開討論。市民、公職與各行業代表共同參與，讓城市在對話中持續成長。
+              </p>
+              <ul>
+                <li>所有市民皆可參與並自由提問</li>
+                <li>市政府、職業與犯罪勢力代表發言</li>
+                <li>Discord 語音會議，會前公開成員名冊</li>
+              </ul>
+            </div>
+          </article>
+          <article class="feature">
+            <button
+              type="button"
+              class="media"
+              data-lightbox-src="./assets/features/animal-interaction.png"
+              data-lightbox-title="動物互動系統"
+              aria-label="放大查看動物互動系統"
+            >
+              <img src="./assets/web/features/animal-interaction.webp" alt="動物互動系統" loading="lazy" />
+            </button>
+            <div>
+              <small>ANIMAL INTERACTION</small>
+              <h2>動物互動系統</h2>
+              <p>下班路上遇到浪浪，看看牠餓不餓、渴不渴。停下來陪牠一會，也能讓角色放鬆心情。</p>
+              <ul>
+                <li>撫摸互動，協助降低角色壓力</li>
+                <li>準備合適食物與飲水進行照顧</li>
+                <li>查看資訊與浪浪揮手等情境選項</li>
+              </ul>
+            </div>
+          </article>
+          <article class="feature">
+            <button
+              type="button"
+              class="media"
+              data-lightbox-src="./assets/features/dynamic-economy.png"
+              data-lightbox-title="浮動物價系統"
+              aria-label="放大查看浮動物價系統"
+            >
+              <img src="./assets/web/features/dynamic-economy.webp" alt="浮動物價系統" loading="lazy" />
+            </button>
+            <div>
+              <small>DYNAMIC CITY ECONOMY</small>
+              <h2>浮動物價系統</h2>
+              <p>
+                商品與服務價格會隨市場變化，不同時間可能有不同價值。觀察行情、抓準時機，讓每次交易更有策略。
+              </p>
+              <ul>
+                <li>自助修車價格隨市場調整</li>
+                <li>職業收購商定期浮動收購價格</li>
+                <li>8231 物資交易所與洗錢點同步波動</li>
+              </ul>
+            </div>
+          </article>
+          <article class="feature">
+            <button
+              type="button"
+              class="media"
+              data-lightbox-src="./assets/features/npc-interaction.png"
+              data-lightbox-title="原住民互動系統"
+              aria-label="放大查看原住民互動系統"
+            >
+              <img src="./assets/web/features/npc-interaction.webp" alt="原住民互動系統" loading="lazy" />
+            </button>
+            <div>
+              <small>NPC RELATION SYSTEM</small>
+              <h2>原住民互動系統</h2>
+              <p>和街坊聊天、送份小禮物，慢慢熟悉彼此。有些故事，要等他們認得你才會說。</p>
+              <ul>
+                <li>自由聊天與自然對話選擇</li>
+                <li>收集資訊、贈送物品並建立關係</li>
+                <li>熟悉度提升後解鎖更多內容與驚喜</li>
+              </ul>
+            </div>
+          </article>
+          <article class="feature">
+            <button
+              type="button"
+              class="media"
+              data-lightbox-src="./assets/features/gacha.png"
+              data-lightbox-title="扭蛋機系統"
+              aria-label="放大查看扭蛋機系統"
+            >
+              <img src="./assets/web/features/gacha.webp" alt="扭蛋機系統" loading="lazy" />
+            </button>
+            <div>
+              <small>GACHA / REWARD LOOP</small>
+              <h2>扭蛋機系統</h2>
+              <p>
+                完成任務與成就取得 Mochi Point，再兌換扭蛋券。每一次投入，都是角色努力累積而來的小小期待。
+              </p>
+              <ul>
+                <li>玩家中心成就與各類任務皆可累積點數</li>
+                <li>使用 Mochi Point 兌換扭蛋券</li>
+                <li>查詢扭蛋券、抽蛋機與歷史紀錄</li>
+              </ul>
+            </div>
+          </article>
+          <article class="feature">
+            <button
+              type="button"
+              class="media"
+              data-lightbox-src="./assets/features/daily-betting.png"
+              data-lightbox-title="Mochi 每日賭盤"
+              aria-label="放大查看Mochi 每日賭盤"
+            >
+              <img src="./assets/web/features/daily-betting.webp" alt="Mochi 每日賭盤" loading="lazy" />
+            </button>
+            <div>
+              <small>DAILY RANDOM GAME</small>
+              <h2>Mochi 每日賭盤</h2>
+              <p>每天由系統隨機抽選一種玩法，直接使用遊戲貨幣參與。今天輸贏不代表明天，每日都是全新一局。</p>
+              <ul>
+                <li>猜下一局開大或開小</li>
+                <li>猜單數或雙數</li>
+                <li>挑選六合彩的幸運號碼</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+        <div class="end">
+          <a href="#home" class="more"
+            ><svg aria-hidden="true" class="icon left-icon"><use href="#left"></use></svg> 回首頁</a
+          ><button class="button primary" type="button" data-connect>
+            <svg aria-hidden="true" class="icon play-icon"><use href="#play"></use></svg> 立即進城
+          </button>
         </div>
       </section>
-      <div class="ticker" aria-hidden="true"><div class="ticker-track"><span>MOCHI PINK ✦</span><span>YOUR STORY ✦</span><span>SLOW LIFE ✦</span><span>100% ROLEPLAY ✦</span><span>BY ARK PROJECT ✦</span><span>MOCHI PINK ✦</span><span>YOUR STORY ✦</span><span>SLOW LIFE ✦</span><span>100% ROLEPLAY ✦</span><span>BY ARK PROJECT ✦</span><span>MOCHI PINK ✦</span><span>YOUR STORY ✦</span><span>SLOW LIFE ✦</span><span>100% ROLEPLAY ✦</span><span>BY ARK PROJECT ✦</span><span>MOCHI PINK ✦</span><span>YOUR STORY ✦</span><span>SLOW LIFE ✦</span><span>100% ROLEPLAY ✦</span><span>BY ARK PROJECT ✦</span></div></div>
-
-      <section class="section"><div class="shell"><div class="section-head reveal"><div><p class="kicker">01 — City manifesto</p><h2 class="display">一座城市，<br><span class="stroke">無數種人生</span></h2></div><p>NEW ERA 是一座以角色扮演為核心的 FiveM 城市。你可以只是普通市民，也可以投入公職、經營企業、建立勢力。沒有預設主角，只有你做過的每個選擇。</p></div><div class="manifesto reveal"><div class="manifesto-copy"><blockquote>你不是來完成任務。<br>你是來<em>留下故事。</em></blockquote><p>最難忘的片段，往往不是劇本安排好的高潮，而是一場臨時的兜風、一段深夜的談話，或某個從陌生人變成夥伴的瞬間。</p></div><div class="data-grid"><div class="data-cell"><small>Roleplay focus</small><strong>100%</strong><span>以人物與關係推動故事</span></div><div class="data-cell"><small>City rhythm</small><strong>Slow</strong><span>不催促的長線生活節奏</span></div><div class="data-cell"><small>Community</small><strong>One</strong><span>共同維護沉浸與尊重</span></div><div class="data-cell"><small>Possibility</small><strong>∞</strong><span>每個選擇都有後續</span></div></div></div></div></section>
-
-      <section class="section"><div class="shell"><div class="section-head reveal"><div><p class="kicker">02 — Season cast</p><h2 class="display">本季陣容，<br><span class="stroke">眾星集結</span></h2></div><p>NEW ERA 本季集結多位實況主與內容創作者參與演出。每一位都將帶著鮮明角色走進城市，在直播與角色扮演之間，共同寫下無法預演的篇章。</p></div><div class="cast-stage reveal"><button class="cast-poster" type="button" data-lightbox-src="./assets/streamers/season-cast.jpg" data-lightbox-title="NEW ERA 本季出演陣容"><img src="./assets/streamers/season-cast.jpg" alt="NEW ERA 本季多位主播出演陣容" loading="lazy"><span class="cast-poster-mark"><span>ALL-STAR SEASON</span><span>VIEW CAST ↗</span></span></button><div class="cast-copy"><p class="kicker">Streamers in character</p><h3>多位主播，<br>多種角色，<br><em>同一座城市</em></h3><p>他們不只是來賓，而是會真正走進 NEW ERA、建立關係並推動故事的角色。從第一次相遇到意想不到的合作與衝突，每一次選擇都可能成為本季最難忘的名場面。</p><div class="cast-tags"><span>STREAMERS</span><span>ROLEPLAY</span><span>ORIGINAL CHARACTERS</span></div><div class="cast-note">眾星雲集，共創新的篇章。<br>這一季，故事由所有人一起演下去。</div></div></div><div class="cast-grid reveal" aria-label="本季角色視覺"><button class="cast-card" type="button" data-lightbox-src="./assets/streamers/cast-01.jpg" data-lightbox-title="本季出演角色 01"><img src="./assets/streamers/cast-01.jpg" alt="本季出演角色 01" loading="lazy"><span>CAST 01</span></button><button class="cast-card" type="button" data-lightbox-src="./assets/streamers/cast-02.jpg" data-lightbox-title="本季出演角色 02"><img src="./assets/streamers/cast-02.jpg" alt="本季出演角色 02" loading="lazy"><span>CAST 02</span></button><button class="cast-card" type="button" data-lightbox-src="./assets/streamers/cast-03.png" data-lightbox-title="本季出演角色 03"><img src="./assets/streamers/cast-03.png" alt="本季出演角色 03" loading="lazy"><span>CAST 03</span></button><button class="cast-card" type="button" data-lightbox-src="./assets/streamers/cast-04.jpg" data-lightbox-title="本季出演角色 04"><img src="./assets/streamers/cast-04.jpg" alt="本季出演角色 04" loading="lazy"><span>CAST 04</span></button><button class="cast-card" type="button" data-lightbox-src="./assets/streamers/cast-05.jpg" data-lightbox-title="本季出演角色 05"><img src="./assets/streamers/cast-05.jpg" alt="本季出演角色 05" loading="lazy"><span>CAST 05</span></button><button class="cast-card" type="button" data-lightbox-src="./assets/streamers/cast-06.jpg" data-lightbox-title="本季出演角色 06"><img src="./assets/streamers/cast-06.jpg" alt="本季出演角色 06" loading="lazy"><span>CAST 06</span></button><button class="cast-card" type="button" data-lightbox-src="./assets/streamers/cast-07.png" data-lightbox-title="貓神"><img src="./assets/streamers/cast-07.png" alt="貓神角色視覺" loading="lazy"><span>CAST 07</span></button><button class="cast-card" type="button" data-lightbox-src="./assets/streamers/cast-08.jpg" data-lightbox-title="本季出演角色 08"><img src="./assets/streamers/cast-08.jpg" alt="本季出演角色 08" loading="lazy"><span>CAST 08</span></button><button class="cast-card" type="button" data-lightbox-src="./assets/streamers/cast-09.jpg" data-lightbox-title="本季出演角色 09"><img src="./assets/streamers/cast-09.jpg" alt="本季出演角色 09" loading="lazy"><span>CAST 09</span></button></div></div></section>
-
-      <section class="section"><div class="shell"><div class="section-head reveal"><div><p class="kicker">03 — City frames</p><h2 class="display">城市不只被看見，<br>也被<span class="stroke">記住</span></h2></div><p>每一張照片都是一段曾經發生的故事。聚會、旅行、節慶與沒有特別安排的普通日子，共同組成 NEW ERA 真正的樣子。</p></div><div class="story-grid reveal"><a class="story-card" href="#gallery" data-route="gallery"><img src="./assets/album/40.png" alt="NEW ERA 冬季聚會" loading="lazy"><span class="story-caption"><span><small>Seasonal memory</small><h3>讓季節走進城市</h3></span><i class="arrow">↗</i></span></a><a class="story-card" href="#gallery" data-route="gallery"><img src="./assets/album/08.png" alt="NEW ERA 城市景色" loading="lazy"><span class="story-caption"><span><small>See the city</small><h3>換一個角度生活</h3></span><i class="arrow">↗</i></span></a><a class="story-card" href="#gallery" data-route="gallery"><img src="./assets/site/city-event-plaza.png" alt="NEW ERA 城市活動廣場" loading="lazy"><span class="story-caption"><span><small>City occasions</small><h3>讓重要時刻被城市記住</h3></span><i class="arrow">↗</i></span></a></div></div></section>
-
-      <section class="section"><div class="shell"><div class="section-head reveal"><div><p class="kicker">04 — Choose your path</p><h2 class="display">今天，你想過<br>哪一種<span class="stroke">人生？</span></h2></div><p>NEW ERA 不替你安排答案。選一條路出發，再讓角色的關係、野心與偶然，把你帶到沒想過的地方。</p></div><div class="path-list reveal"><a class="path" href="#features" data-route="features"><span>01</span><h3>普通市民</h3><p>租一間房、找一份工作，把平凡日子過成自己的故事。</p><i class="arrow">↗</i></a><a class="path" href="#jobs" data-route="jobs"><span>02</span><h3>公職生活</h3><p>從巡邏到救援，在城市需要你的時候留下角色片段。</p><i class="arrow">↗</i></a><a class="path" href="#jobs" data-route="jobs"><span>03</span><h3>企業經營</h3><p>開一間想像中的店，讓一盞燈成為街區的固定日常。</p><i class="arrow">↗</i></a><a class="path" href="#crime" data-route="crime"><span>04</span><h3>地下世界</h3><p>在規則、利益與關係之間做選擇，也承擔每個後果。</p><i class="arrow">↗</i></a><a class="path" href="#features" data-route="features"><span>05</span><h3>社交與生活</h3><p>一頓晚餐、一場兜風，都可能成為你留下來的理由。</p><i class="arrow">↗</i></a></div></div></section>
-
-      <section class="ark-section"><div class="shell ark-grid"><a class="ark-logo-wrap reveal" href="https://arkprojecttw.com/" target="_blank" rel="noopener noreferrer" aria-label="前往 ARKPROJECT RP 方舟計劃官方網站"><img src="./assets/ark-project.png" alt="ARK PROJECT — 100% ROLEPLAY"></a><div class="ark-copy reveal"><p class="kicker">The world behind NEW ERA</p><h2>Built by<br>ARK PROJECT</h2><p>NEW ERA 由 ARK PROJECT 團隊企劃與營運。我們把 100% Roleplay 的承諾放進城市規則、內容設計與每一次管理判斷，讓角色的故事有被認真對待的空間。</p><div class="ark-values"><span>100% ROLEPLAY</span><span>PLAYER-FIRST</span><span>LONG-FORM STORY</span><span>MOCHI PINK</span></div><div class="ark-actions"><a class="button dark" href="https://arkprojecttw.com/" target="_blank" rel="noopener noreferrer">ARKPROJECT 官方網站 ↗</a></div></div></div></section>
-
-      <section class="support-section" aria-labelledby="support-title"><div class="shell support-grid"><div class="support-copy reveal"><p class="kicker">Support NEW ERA</p><h2 id="support-title">贊助我們</h2><p>每一份支持都會協助團隊持續維護城市、製作內容與舉辦活動，讓更多角色故事能在 NEW ERA 繼續發生。</p><p class="support-note">贊助完全自願，不影響遊戲內權利、角色待遇或審核結果。付款將於 PayPal 安全頁面完成，本站不會收集信用卡或付款資料。</p><a class="button support-paypal" href="https://www.paypal.com/paypalme/strawberrytown" target="_blank" rel="noopener noreferrer">前往 PAYPAL 贊助 ↗</a></div><div class="support-mark reveal" aria-hidden="true"><small>SECURE EXTERNAL CHECKOUT</small><strong>PAY<br><span>PAL</span></strong><p>PAYPALME<br>STRAWBERRYTOWN</p></div></div></section>
-
-      <section class="live-band"><div class="shell live-inner"><div class="live-copy reveal"><p class="kicker">City is calling</p><h2>城市正在<br>等待你</h2><p>準備好 FiveM，加入 Discord 完成身分驗證。你的第一段故事不需要完美設定，只需要一個願意開始的角色。</p><div class="hero-buttons"><button class="button dark" type="button" data-connect>連線 NEW ERA ↗</button><a class="button outline" style="border-color:rgba(16,13,15,.35);color:#100d0f" href="#guide" data-route="guide">查看進城指南 →</a></div></div><div class="console"><div class="console-cell"><small>Server status</small><strong data-status>讀取中</strong></div><div class="console-cell"><small>Citizens online</small><strong><span data-players>--</span><small> / <span data-max>50</span></small></strong></div><div class="console-cell"><small>Open hours</small><strong>15:00<br>— 06:00</strong></div><div class="console-cell"><small>Direct connect</small><strong class="server">mochirp2025.zapto.org</strong></div></div></div></section>
-
-
-      <section class="section period-plans" id="period-plans" aria-labelledby="period-plans-title">
-        <div class="shell">
-          <div class="section-head reveal">
-            <div><p class="kicker">06 — 主題篇章</p><h2 class="display" id="period-plans-title">期間<span class="stroke">企劃</span></h2></div>
-            <p><strong class="period-tagline">同一個 Mochi，不同的人生；<br>換玩法，不換社群</strong>以不同世界觀，想像和熟悉夥伴一起展開的角色故事。以下為企劃方向，實際內容與開放安排以官方公告為準。</p>
-          </div>
-          <div class="program-grid">
-            <article class="program reveal"><button class="period-media" type="button" data-lightbox-src="./assets/period-plans/01-school.png" data-lightbox-title="校園生活" aria-label="放大查看校園生活圖片"><img src="./assets/period-plans/01-school.png" alt="校園體育館與籃球場" width="1920" height="1021" loading="lazy" decoding="async"></button><div class="period-copy"><span class="no" aria-hidden="true">01</span><h3>校園生活</h3><p>以課堂、社團與放學後的日常為舞台，從同窗相遇到友情磨合，一起寫下角色的青春篇章。</p><small>青春日常 · 角色關係</small></div></article>
-            <article class="program reveal"><button class="period-media" type="button" data-lightbox-src="./assets/period-plans/02-magic.png" data-lightbox-title="魔法學院" aria-label="放大查看魔法學院圖片"><img src="./assets/period-plans/02-magic.png" alt="雪地中的魔法學院城堡與圓形廣場" width="2048" height="1152" loading="lazy" decoding="async"></button><div class="period-copy"><span class="no" aria-hidden="true">02</span><h3>魔法學院</h3><p>走進魔法學院的想像世界，在學習、探索與夥伴合作中，尋找每個角色獨有的成長故事。</p><small>奇幻探索 · 夥伴成長</small></div></article>
-            <article class="program reveal"><button class="period-media" type="button" data-lightbox-src="./assets/period-plans/03-zombie.png" data-lightbox-title="殭屍生存" aria-label="放大查看殭屍生存圖片"><img src="./assets/period-plans/03-zombie.png" alt="末日荒地上的飛機殘骸" width="1024" height="417" loading="lazy" decoding="async"></button><div class="period-copy"><span class="no" aria-hidden="true">03</span><h3>殭屍生存</h3><p>以殭屍危機下的生存為題，在資源有限的環境裡，探索互信、分工與人性的選擇。</p><small>末日生存 · 團隊互信</small></div></article>
-            <article class="program reveal"><button class="period-media" type="button" data-lightbox-src="./assets/period-plans/04-disaster.png" data-lightbox-title="天災求生" aria-label="放大查看天災求生圖片"><img src="./assets/period-plans/04-disaster.png" alt="龍捲風掠過房屋與鄉野" width="1200" height="1198" loading="lazy" decoding="async"></button><div class="period-copy"><span class="no" aria-hidden="true">04</span><h3>天災求生</h3><p>面對突如其來的災變，從互相救援到重建日常，讓合作與抉擇成為故事的核心。</p><small>災變應對 · 合作重建</small></div></article>
-            <article class="program reveal"><button class="period-media" type="button" data-lightbox-src="./assets/period-plans/05-ranch.png" data-lightbox-title="牧場動物 RP" aria-label="放大查看牧場動物 RP圖片"><img src="./assets/period-plans/05-ranch.png" alt="綠地牧場中的乳牛" width="1200" height="740" loading="lazy" decoding="async"></button><div class="period-copy"><span class="no" aria-hidden="true">05</span><h3>牧場動物 RP</h3><p>從牧場動物的視角出發，用不同於人類的角色互動，營造輕鬆、療癒又充滿想像的牧場日常。</p><small>動物視角 · 療癒日常</small></div></article>
-            <article class="program reveal"><button class="period-media" type="button" data-lightbox-src="./assets/period-plans/06-lab-maze.png" data-lightbox-title="實驗室逃離" aria-label="放大查看實驗室逃離圖片"><img src="./assets/period-plans/06-lab-maze.png" alt="高牆環繞的大型迷宮" width="2048" height="1088" loading="lazy" decoding="async"></button><div class="period-copy"><span class="no" aria-hidden="true">06</span><h3>實驗室逃離</h3><p>以神祕實驗室為背景，圍繞線索、未知與彼此的信任，共同構想尋找出口的逃離故事。</p><small>懸疑探索 · 合作逃離</small></div></article>
-            <article class="program reveal"><button class="period-media" type="button" data-lightbox-src="./assets/period-plans/07-prison.png" data-lightbox-title="監獄風雲" aria-label="放大查看監獄風雲圖片"><img src="./assets/period-plans/07-prison.png" alt="雙層牢房與監獄走廊" width="750" height="750" loading="lazy" decoding="async"></button><div class="period-copy"><span class="no" aria-hidden="true">07</span><h3>監獄風雲</h3><p>在高牆之內展開角色故事，從日常相處到立場衝突，探索秩序、關係與自由的界線。</p><small>高牆人生 · 立場抉擇</small></div></article>
-            <article class="program reveal"><button class="period-media" type="button" data-lightbox-src="./assets/period-plans/08-hualuowugui.png" data-lightbox-title="花落無歸" aria-label="放大查看花落無歸圖片"><img src="./assets/period-plans/08-hualuowugui.png" alt="黑色背景前盛開的紅色彼岸花" width="1308" height="736" loading="lazy" decoding="async"></button><div class="period-copy"><span class="no" aria-hidden="true">08</span><h3>花落無歸</h3><p>企劃內容敬請期待</p></div></article>
-          </div>
+      <section class="page shell inner" id="page-jobs" data-page="jobs" hidden>
+        <div class="page-title">
+          <p class="kicker">Careers</p>
+          <h1>職業人生</h1>
+          <p>認識幾個工作現場，看看你想和誰一起上班。</p>
+        </div>
+        <div class="jobs">
+          <article class="job">
+            <div class="logos">
+              <figure>
+                <img src="./assets/web/jobs/north-police-logo.webp" alt="中北警局徽章" loading="lazy" />
+                <figcaption>中北警局</figcaption>
+              </figure>
+              <figure>
+                <img src="./assets/web/jobs/city-police-logo.webp" alt="市區警局徽章" loading="lazy" />
+                <figcaption>市區警局</figcaption>
+              </figure>
+            </div>
+            <div>
+              <small>CAREER / 01</small>
+              <h2>警政署</h2>
+              <p>
+                由中北警局與市區警局共同構成，兩座警局皆隸屬警政署體系。分區守護城市安全，並在案件、秩序與人情之間做出角色選擇。
+              </p>
+            </div>
+          </article>
+          <article class="job">
+            <div class="logos">
+              <img loading="lazy" src="./assets/web/jobs/west-fox-coast-logo.webp" alt="西狐海岸 Logo" />
+            </div>
+            <div>
+              <small>CAREER / 02</small>
+              <h2>西狐海岸</h2>
+              <p>在海岸據點投入接待、餐飲與日常營運，認識來自城市各處的客人，讓工作成為相遇的開始。</p>
+            </div>
+          </article>
+          <article class="job">
+            <div class="logos">
+              <img loading="lazy" src="./assets/web/jobs/xia-auto-logo.webp" alt="夏家汽修 Logo" />
+            </div>
+            <div>
+              <small>CAREER / 03</small>
+              <h2>夏家汽修</h2>
+              <p>提供車輛維修、改裝與道路支援。用專業處理每一台車，也慢慢累積屬於角色的熟客關係。</p>
+            </div>
+          </article>
+          <article class="job">
+            <div class="logos">
+              <img loading="lazy" src="./assets/web/jobs/lizzy-strip-club.webp" alt="莉姿脫衣酒吧霓虹招牌" />
+            </div>
+            <div>
+              <small>CAREER / 04</small>
+              <h2>莉姿脫衣酒吧</h2>
+              <p>走進城市夜生活的舞台，參與演出、接待與現場營運，在霓虹與聚光燈下創造不同的角色故事。</p>
+            </div>
+          </article>
+        </div>
+        <div class="end">
+          <a href="#home" class="more"
+            ><svg aria-hidden="true" class="icon left-icon"><use href="#left"></use></svg> 回首頁</a
+          ><button class="button primary" type="button" data-connect>
+            <svg aria-hidden="true" class="icon play-icon"><use href="#play"></use></svg> 立即進城
+          </button>
         </div>
       </section>
-      <section class="cta"><img src="./assets/site/west-fox-coast.png" alt="NEW ERA 海岸城市夜景" loading="lazy"><div class="shell cta-content reveal"><p class="kicker">Welcome to your NEW ERA</p><h2>下一段人生，<br>從這裡開始</h2><p>加入 NEW ERA，認識這座城市，也讓這座城市開始認識你。</p><div class="hero-buttons"><a class="button" href="https://discord.gg/GF54979JNR" target="_blank" rel="noopener">加入 Discord ↗</a><a class="button outline" href="#guide" data-route="guide">第一次進城 →</a></div></div></section>
-    </div>
-
-    <div class="page" id="page-features" data-page="features"><section class="page-hero"><div class="shell"><div class="page-meta"><span>Explore / New gameplay</span><span>01 — 08</span></div><h1>Live your<br><span>NEW ERA</span></h1><div class="page-bottom"><span>01</span><p>這次的八套特色玩法，從玩家成長、動態經濟到城市互動，讓每一段日常都有目標，也有意想不到的後續。</p></div></div></section><section class="section"><div class="shell"><div class="feature-grid" id="features"></div></div></section></div>
-    <div class="page" id="page-jobs" data-page="jobs"><section class="page-hero"><div class="shell"><div class="page-meta"><span>City / Current careers</span><span>01 — 04</span></div><h1>Make a<br><span>living</span></h1><div class="page-bottom"><span>02</span><p>本次開放四種職業路線。從公共安全、海岸日常、車輛服務到夜生活舞台，在工作中建立角色的人脈與故事。</p></div></div></section><section class="section"><div class="shell"><div class="jobs" id="jobs"></div></div></section><section class="cta"><img src="./assets/site/peak-towers.png" alt="NEW ERA 城市天際線" loading="lazy"><div class="shell cta-content"><p class="kicker">Start small, build a life</p><h2>第一份薪水，<br>第一段關係</h2><p>選擇適合角色的職業，從每天遇見的人開始，慢慢找到自己在城市的位置。</p><a class="button" href="#guide" data-route="guide">開始第一天 →</a></div></section></div>
-    <div class="page" id="page-crime" data-page="crime"><section class="page-hero"><div class="shell"><div class="page-meta"><span>After dark / Underground</span><span>Restricted area</span></div><h1>After<br><span>dark</span></h1><div class="page-bottom"><span>03</span><p>夜幕之後，城市有另一套秩序。每一次行動都有風險，也都可能改變角色與其他人的關係。</p></div></div></section><section class="section"><div class="shell"><div class="crime-grid" id="crimes"></div></div></section></div>
-    <div class="page" id="page-guide" data-page="guide"><section class="page-hero"><div class="shell"><div class="page-meta"><span>First day / Join NEW ERA</span><span>15—30 min</span></div><h1>Your first<br><span>day</span></h1><div class="page-bottom"><span>04</span><p>第一次玩 FiveM 也沒關係。照著步驟完成準備，大約 15–30 分鐘，就能走進 NEW ERA 的第一天。</p></div></div></section><section class="section"><div class="shell guide-grid"><aside class="guide-intro"><p class="kicker">Six simple steps</p><h2>準備好，<br>就出發</h2><p>需要正版 GTA V 傳承版、Rockstar Games、Steam、Discord 帳號，以及穩定的網路連線。</p></aside><div class="steps" id="steps"></div></div></section><section class="section"><div class="shell"><div class="section-head"><div><p class="kicker">Hardware</p><h2 class="display">讓故事，<br>跑得<span class="stroke">更順</span></h2></div><p>FiveM 會載入較多自訂資源。建議使用 SSD 與 16 GB 以上記憶體，能讓首次進城與日常遊玩更穩定。</p></div><div class="specs"><div class="spec"><b>MINIMUM / 最低配置</b><ul><li>CPU — Intel Core i5 3470 / AMD FX-8350</li><li>GPU — GTX 660 2GB / AMD HD 7870 2GB</li><li>RAM — 8 GB</li><li>STORAGE — 72 GB + FiveM 快取</li></ul></div><div class="spec"><b style="color:var(--pink)">RECOMMENDED / 推薦配置</b><ul><li>CPU — Intel Core i7 10700 / Ryzen 5 5600X</li><li>GPU — NVIDIA RTX 2060 6GB 以上</li><li>RAM — 16 GB 以上／雙通道</li><li>STORAGE — SSD 固態硬碟</li></ul></div></div></div></section><section class="section"><div class="shell"><div class="section-head"><div><p class="kicker">Troubleshooting</p><h2 class="display">進不去？<br>先從這裡<span class="stroke">排查</span></h2></div><p>常見的啟動、連線、載入與語音問題，多半能透過以下步驟快速解決。</p></div><div class="faq" id="faqs"></div></div></section></div>
-    <div class="page" id="page-gallery" data-page="gallery"><section class="page-hero"><div class="shell"><div class="page-meta"><span>Archive / City frames</span><span>87 memories</span></div><h1>City<br><span>frames</span></h1><div class="page-bottom"><span>05</span><p>那些沒寫進公告、卻被大家記住的畫面。這裡收著 NEW ERA 的活動、日常與每一次剛好按下快門的瞬間。</p></div></div></section><section class="section"><div class="shell"><div class="gallery-bar"><span>NEW ERA VISUAL ARCHIVE / 2026</span><span><b id="galleryCount">87—76</b> / 87</span></div><div class="gallery" id="gallery"></div><nav class="gallery-pagination" id="galleryPagination" aria-label="城市影像分頁"><button class="page-btn" id="galleryPrev" type="button">← 上一頁</button><div class="page-numbers" id="galleryPages"></div><button class="page-btn" id="galleryNext" type="button">下一頁 →</button></nav></div></section></div>
-    <div class="page" id="page-partners" data-page="partners">
-      <section class="page-hero"><div class="shell"><div class="page-meta"><span>Creative / Official partner</span><span>DAXION STUDIO</span></div><h1>Create the<br><span>unseen</span></h1><div class="page-bottom"><span>06</span><p>專屬合作繪師，提供角色立繪、造型設計、Q版跳跳與 Twitch 貼圖，讓 MOCHI 市民能委託屬於自己的角色視覺。</p></div></div></section>
-      <section class="section"><div class="shell">
-        <div class="partner-showcase reveal"><div class="partner-logo-panel"><img src="./assets/partners/daxion-studio-logo.png" alt="DAXION STUDIO 標誌" loading="lazy"></div><div class="partner-copy"><img class="partner-wordmark" src="./assets/partners/daxion-studio-wordmark.png" alt="DAXION STUDIO" loading="lazy"><p class="kicker">Exclusive illustration partner</p><h2>DAXION STUDIO<br>× <em>NEW ERA</em></h2><p>NEW ERA 與 DAXION STUDIO 建立專屬合作，為 MOCHI 市民提供角色立繪、角色造型、服裝髮型配件設計與細節調整等委託服務。每項創作都以委託角色的個性與需求為核心。</p><div class="partner-tags" aria-label="專屬繪製內容"><span>角色立繪</span><span>角色造型製作</span><span>服裝／髮型／配件設計</span><span>角色細節調整</span></div><div class="partner-credit">專屬合作繪師｜DAXION STUDIO<br>讓角色先被看見，再讓故事被記住。</div></div></div>
-        <div class="partner-service reveal"><div class="partner-service-copy"><p class="kicker">Commission option / Chibi bounce</p><h3><span>Q版</span>跳跳</h3><p>除了完整 V皮，也可以委託較簡單可愛的 Q版歐美系跳跳角色。以俐落、容易辨識的角色造型，保留人物特色與活潑動態感。</p></div><div class="partner-service-sets"><div class="partner-service-set"><span>SET A</span><strong>A 組 × 1</strong><small>角色圖片／1 張</small></div><div class="partner-service-set"><span>SET B</span><strong>B 組 × 1</strong><small>角色圖片／1 張</small></div><div class="partner-service-total"><span>基本製作內容</span><b>合計 2 張角色圖片</b></div></div></div>
-        <div class="partner-service reveal"><div class="partner-service-copy"><p class="kicker">Commission option / Stream assets</p><h3><span>Twitch</span><br>貼圖</h3><p>為實況頻道製作符合角色與品牌風格的聊天室貼圖，將角色表情、招牌動作與頻道梗轉化成觀眾能立即使用的互動素材。</p></div><div class="partner-service-mark" aria-hidden="true"><span>Live chat identity</span><strong>EMOTES.</strong><small>Twitch channel art</small></div></div>
-        <div class="partner-benefit reveal"><div><p class="kicker">Mochi citizen benefit</p><h3>MOCHI 市民<br><span>專屬優惠</span></h3></div><div class="partner-benefit-copy"><p>MOCHI 市民向 DAXION STUDIO 委託角色立繪、Q版跳跳或 Twitch 貼圖，可享市民專屬合作優惠。</p><strong>委託前請先告知 MOCHI 市民身分；實際優惠內容、製作規格與可排檔期由合作繪師確認。</strong></div></div>
-        <div class="partner-portfolio reveal">
-          <div class="partner-portfolio-head"><div><p class="kicker">DAXION STUDIO works</p><h3>Q版跳跳<br><span>差分範例</span></h3></div><p>每組都是同一角色的 A／B 兩張差分。白色小人用來示意同一角色的兩種表情，其餘範例呈現角色完成後的動作與表情變化。</p></div>
+      <section class="page shell inner" id="page-crime" data-page="crime" hidden>
+        <div class="page-title">
+          <p class="kicker">After dark</p>
+          <h1>地下世界</h1>
+          <p>夜幕之後，城市有另一套秩序。每一次行動都有風險，也會改變你和其他人的關係。</p>
+        </div>
+        <div class="crime-grid">
+          <article class="crime">
+            <button
+              type="button"
+              class="media"
+              data-lightbox-src="./assets/crime/marijuana-cultivation.png"
+              data-lightbox-title="大麻種植"
+              aria-label="放大查看大麻種植"
+            >
+              <img src="./assets/web/crime/marijuana-cultivation.webp" alt="大麻種植" loading="lazy" />
+            </button>
+            <div>
+              <h2>大麻種植</h2>
+              <p>取得種子與園藝資源後培育不同品種。地點、材料與銷售方式，都需要在角色互動中探索。</p>
+            </div>
+          </article>
+          <article class="crime">
+            <button
+              type="button"
+              class="media"
+              data-lightbox-src="./assets/crime/street-robbery.png"
+              data-lightbox-title="街頭搶劫"
+              aria-label="放大查看街頭搶劫"
+            >
+              <img src="./assets/web/crime/street-robbery.webp" alt="街頭搶劫" loading="lazy" />
+            </button>
+            <div>
+              <h2>街頭搶劫</h2>
+              <p>門檻較低的犯罪入口，但每一次出手仍會留下風險、目擊者與後續關係。</p>
+            </div>
+          </article>
+          <article class="crime">
+            <button
+              type="button"
+              class="media"
+              data-lightbox-src="./assets/crime/smuggling-vehicle.png"
+              data-lightbox-title="走私車任務"
+              aria-label="放大查看走私車任務"
+            >
+              <img src="./assets/web/crime/smuggling-vehicle.webp" alt="走私車任務" loading="lazy" />
+            </button>
+            <div>
+              <h2>走私車任務</h2>
+              <p>接取任務、找到目標並突破封鎖。警報在逃逸時觸發，路線與臨場判斷決定結果。</p>
+            </div>
+          </article>
+          <article class="crime">
+            <button
+              type="button"
+              class="media"
+              data-lightbox-src="./assets/crime/store-robbery.png"
+              data-lightbox-title="商店搶劫"
+              aria-label="放大查看商店搶劫"
+            >
+              <img src="./assets/web/crime/store-robbery.webp" alt="商店搶劫" loading="lazy" />
+            </button>
+            <div>
+              <h2>商店搶劫</h2>
+              <p>使用工具撬開收銀機與保險櫃。準備、時間與警方反應共同決定能不能安全離開。</p>
+            </div>
+          </article>
+          <article class="crime">
+            <button
+              type="button"
+              class="media"
+              data-lightbox-src="./assets/crime/jewelry-store.png"
+              data-lightbox-title="珠寶店行動"
+              aria-label="放大查看珠寶店行動"
+            >
+              <img src="./assets/web/crime/jewelry-store.webp" alt="珠寶店行動" loading="lazy" />
+            </button>
+            <div>
+              <h2>珠寶店行動</h2>
+              <p>破壞電力後展開行動，每次出現的名貴物品不盡相同，也伴隨更高層級追捕。</p>
+            </div>
+          </article>
+          <article class="crime">
+            <button
+              type="button"
+              class="media"
+              data-lightbox-src="./assets/crime/bank-robbery.png"
+              data-lightbox-title="銀行搶劫"
+              aria-label="放大查看銀行搶劫"
+            >
+              <img src="./assets/web/crime/bank-robbery.webp" alt="銀行搶劫" loading="lazy" />
+            </button>
+            <div>
+              <h2>銀行搶劫</h2>
+              <p>從小型銀行到大型金庫，需要鑽孔機、鋁熱劑、切割設備與完整分工。</p>
+            </div>
+          </article>
+          <article class="crime">
+            <button
+              type="button"
+              class="media"
+              data-lightbox-src="./assets/crime/atm-pry.png"
+              data-lightbox-title="ATM 撬取"
+              aria-label="放大查看ATM 撬取"
+            >
+              <img src="./assets/web/crime/atm-pry.webp" alt="ATM 撬取" loading="lazy" />
+            </button>
+            <div>
+              <h2>ATM 撬取</h2>
+              <p>使用工具對 ATM 展開嘗試。快速的收益，也意味著快速累積的注意。</p>
+            </div>
+          </article>
+          <article class="crime">
+            <button
+              type="button"
+              class="media"
+              data-lightbox-src="./assets/crime/illegal-trade.png"
+              data-lightbox-title="非法交易"
+              aria-label="放大查看非法交易"
+            >
+              <img src="./assets/web/crime/illegal-trade.webp" alt="非法交易" loading="lazy" />
+            </button>
+            <div>
+              <h2>非法交易</h2>
+              <p>向指定對象販售贓物與違禁品。等級影響品項、價格與被通報的風險。</p>
+            </div>
+          </article>
+          <article class="crime">
+            <button
+              type="button"
+              class="media"
+              data-lightbox-src="./assets/crime/gang-territory.png"
+              data-lightbox-title="幫派地盤戰"
+              aria-label="放大查看幫派地盤戰"
+            >
+              <img src="./assets/web/crime/gang-territory.webp" alt="幫派地盤戰" loading="lazy" />
+            </button>
+            <div>
+              <h2>幫派地盤戰</h2>
+              <p>和幫派夥伴爭奪據點、守住地盤，留意其他勢力的反應。</p>
+            </div>
+          </article>
+          <article class="crime">
+            <button
+              type="button"
+              class="media"
+              data-lightbox-src="./assets/crime/underground-lab.png"
+              data-lightbox-title="地下合成台"
+              aria-label="放大查看地下合成台"
+            >
+              <img src="./assets/web/crime/underground-lab.webp" alt="地下合成台" loading="lazy" />
+            </button>
+            <div>
+              <h2>地下合成台</h2>
+              <p>城市暗處藏著不同用途的非法設施。位置與方法不會直接告訴你，只能靠關係與探索。</p>
+            </div>
+          </article>
+        </div>
+        <div class="end">
+          <a href="#home" class="more"
+            ><svg aria-hidden="true" class="icon left-icon"><use href="#left"></use></svg> 回首頁</a
+          ><button class="button primary" type="button" data-connect>
+            <svg aria-hidden="true" class="icon play-icon"><use href="#play"></use></svg> 立即進城
+          </button>
+        </div>
+      </section>
+      <section class="page shell inner" id="page-guide" data-page="guide" hidden>
+        <div class="page-title">
+          <p class="kicker">Getting started</p>
+          <h1>新手指南</h1>
+          <p>從加入社群到建立角色，第一次進城需要準備的事都在這裡。</p>
+        </div>
+        <div class="guide split">
+          <aside>
+            <p class="kicker">Checklist</p>
+            <h2>進城前準備</h2>
+            <ul>
+              <li>電腦版正版 GTA V 傳承版</li>
+              <li>Rockstar Games 與 Steam 帳號</li>
+              <li>Discord 帳號、耳機與麥克風</li>
+              <li>穩定的網路連線</li>
+            </ul>
+            <details>
+              <summary>查看電腦配備建議</summary>
+              <div class="specs">
+                <div class="spec">
+                  <b>MINIMUM / 最低配置</b>
+                  <ul>
+                    <li>CPU — Intel Core i5 3470 / AMD FX-8350</li>
+                    <li>GPU — GTX 660 2GB / AMD HD 7870 2GB</li>
+                    <li>RAM — 8 GB</li>
+                    <li>STORAGE — 72 GB + FiveM 快取</li>
+                  </ul>
+                </div>
+                <div class="spec">
+                  <b style="color: var(--pink)">RECOMMENDED / 推薦配置</b>
+                  <ul>
+                    <li>CPU — Intel Core i7 10700 / Ryzen 5 5600X</li>
+                    <li>GPU — NVIDIA RTX 2060 6GB 以上</li>
+                    <li>RAM — 16 GB 以上／雙通道</li>
+                    <li>STORAGE — SSD 固態硬碟</li>
+                  </ul>
+                </div>
+              </div>
+            </details>
+          </aside>
+          <ol class="steps">
+            <li>
+              <h3>加入麻糬 Discord</h3>
+              <p>完成身分驗證，閱讀公告、城市規章和新手資訊。</p>
+              <a class="more" target="_blank" rel="noopener" href="https://discord.gg/GF54979JNR"
+                >加入 Discord <svg aria-hidden="true" class="icon out-icon"><use href="#out"></use></svg
+              ></a>
+            </li>
+            <li>
+              <h3>啟動一次 GTA V</h3>
+              <p>透過 Rockstar Games Launcher 或 Steam 開啟 GTA V 傳承版，進入主畫面後再關閉。</p>
+            </li>
+            <li>
+              <h3>安裝並登入 FiveM</h3>
+              <p>在電腦上安裝 FiveM，依照畫面指示登入，等首次更新完成。</p>
+              <a class="more" target="_blank" rel="noopener" href="https://fivem.net/"
+                >前往 FiveM 官網 <svg aria-hidden="true" class="icon out-icon"><use href="#out"></use></svg
+              ></a>
+            </li>
+            <li>
+              <h3>連線 NEW ERA</h3>
+              <p>
+                開放時間為台灣時間每天下午 3 點至隔天早上 6 點。可以直接進城，或在 FiveM 按 F8 貼上指令後按
+                Enter。
+              </p>
+              <button type="button" class="more" data-connect>
+                立即進城 <svg aria-hidden="true" class="icon arrow-icon"><use href="#arrow"></use></svg>
+              </button>
+              <div class="copy-area">
+                <div class="command">
+                  <input readonly aria-label="FiveM 連線指令" value="connect mochirp2025.zapto.org" /><button
+                    type="button"
+                    data-copy
+                  >
+                    複製指令
+                  </button>
+                </div>
+                <span class="feedback" role="status"></span>
+              </div>
+            </li>
+            <li>
+              <h3>建立第一位角色</h3>
+              <p>取一個符合規章的名字，想想他從哪裡來，又為什麼決定留在這裡。</p>
+            </li>
+            <li>
+              <h3>在城市裡打個招呼</h3>
+              <p>試試語音，熟悉背包、手機和地圖，再用角色的身分向身旁的市民問路。</p>
+              <a class="more" href="#jobs"
+                >認識城市職業 <svg aria-hidden="true" class="icon arrow-icon"><use href="#arrow"></use></svg
+              ></a>
+            </li>
+          </ol>
+        </div>
+        <div class="faq split">
+          <div>
+            <p class="kicker">FAQ</p>
+            <h2>常見問題</h2>
+          </div>
+          <div>
+            <details>
+              <summary>按了進城沒反應怎麼辦？</summary>
+              <p>
+                請在電腦上啟動 FiveM，按 F8，貼上第 4 步的連線指令後按 Enter。手機可以先加入 Discord
+                和閱讀規章。
+              </p>
+            </details>
+            <details>
+              <summary>FiveM 打不開或一直閃退</summary>
+              <p>
+                先確認 GTA V 能單獨開啟，再從遊戲平台驗證檔案並重新啟動電腦。若仍然閃退，請先按崩潰視窗的 Save
+                information 保留紀錄。
+              </p>
+            </details>
+            <details>
+              <summary>連不上伺服器</summary>
+              <p>
+                先確認是否在開放時間內，並查看 Discord 有沒有維護公告。若首頁暫時查不到人數，仍可使用第 4
+                步的指令嘗試連線。
+              </p>
+            </details>
+            <details>
+              <summary>載入畫面停了很久</summary>
+              <p>
+                首次進城或更新後需要下載城市資源。若進度仍在變化，請等候下載完成。若長時間沒有進度，檢查磁碟空間與網路後再重新開啟
+                FiveM。
+              </p>
+            </details>
+            <details>
+              <summary>沒有聲音或麥克風無法使用</summary>
+              <p>檢查 FiveM 語音設定的輸入、輸出裝置，並確認 Windows 的預設裝置與麥克風權限。</p>
+            </details>
+            <details>
+              <summary>如何重新載入伺服器快取？</summary>
+              <p>
+                先完全關閉 FiveM，在 FiveM Application Data 的 data 目錄中，將 server-cache-priv
+                改成未使用的備份名稱。重新開啟 FiveM 並連線，等候資源下載完成。
+              </p>
+            </details>
+          </div>
+        </div>
+        <div class="end">
+          <a href="#home" class="more"
+            ><svg aria-hidden="true" class="icon left-icon"><use href="#left"></use></svg> 回首頁</a
+          ><button class="button primary" type="button" data-connect>
+            <svg aria-hidden="true" class="icon play-icon"><use href="#play"></use></svg> 立即進城
+          </button>
+        </div>
+      </section>
+      <section class="page shell inner" id="page-gallery" data-page="gallery" hidden>
+        <div class="page-title">
+          <p class="kicker">City frames</p>
+          <h1>城市影像</h1>
+          <p>市民鏡頭裡的相遇、旅行，還有一起度過的節日。</p>
+        </div>
+        <div class="gallery-bar" tabindex="-1">
+          <span>共 <b id="total">87</b> 張照片</span><span id="galleryCount" aria-live="polite"></span>
+        </div>
+        <div id="gallery"></div>
+        <nav id="pagination" aria-label="相簿分頁"></nav>
+        <div class="end">
+          <a href="#home" class="more"
+            ><svg aria-hidden="true" class="icon left-icon"><use href="#left"></use></svg> 回首頁</a
+          ><button class="button primary" type="button" data-connect>
+            <svg aria-hidden="true" class="icon play-icon"><use href="#play"></use></svg> 立即進城
+          </button>
+        </div>
+      </section>
+      <section class="page shell inner" id="page-partners" data-page="partners" hidden>
+        <div class="page-title">
+          <p class="kicker">Official partner</p>
+          <h1>合作夥伴</h1>
+          <p>認識合作繪師，看看如何把角色畫成立繪、Q 版跳跳或 Twitch 貼圖。</p>
+        </div>
+        <div class="partner-showcase">
+          <div class="partner-logo-panel">
+            <img
+              src="./assets/web/partners/daxion-studio-logo.webp"
+              alt="DAXION STUDIO 標誌"
+              loading="lazy"
+            />
+          </div>
+          <div class="partner-copy">
+            <img
+              class="partner-wordmark"
+              src="./assets/partners/daxion-studio-wordmark.png"
+              alt="DAXION STUDIO"
+              loading="lazy"
+            />
+            <p class="kicker">Exclusive illustration partner</p>
+            <h2>DAXION STUDIO<br /><em>NEW ERA</em></h2>
+            <p>
+              NEW ERA 與 DAXION STUDIO 建立專屬合作，為 MOCHI
+              市民提供角色立繪、角色造型、服裝髮型配件設計與細節調整等委託服務。每項創作都以委託角色的個性與需求為核心。
+            </p>
+            <div class="partner-tags" aria-label="專屬繪製內容">
+              <span>角色立繪</span><span>角色造型製作</span><span>服裝／髮型／配件設計</span
+              ><span>角色細節調整</span>
+            </div>
+            <div class="partner-credit">
+              專屬合作繪師｜DAXION STUDIO<br />讓角色先被看見，再讓故事被記住。
+            </div>
+          </div>
+        </div>
+        <div class="partner-service">
+          <div class="partner-service-copy">
+            <p class="kicker">Commission option / Chibi bounce</p>
+            <h3><span>Q版</span>跳跳</h3>
+            <p>
+              除了完整 V皮，也可以委託較簡單可愛的
+              Q版歐美系跳跳角色。以俐落、容易辨識的角色造型，保留人物特色與活潑動態感。
+            </p>
+          </div>
+          <div class="partner-service-sets">
+            <div class="partner-service-set">
+              <span>SET A</span><strong>A 組 × 1</strong><small>角色圖片／1 張</small>
+            </div>
+            <div class="partner-service-set">
+              <span>SET B</span><strong>B 組 × 1</strong><small>角色圖片／1 張</small>
+            </div>
+            <div class="partner-service-total"><span>基本製作內容</span><b>合計 2 張角色圖片</b></div>
+          </div>
+        </div>
+        <div class="partner-service">
+          <div class="partner-service-copy">
+            <p class="kicker">Commission option / Stream assets</p>
+            <h3><span>Twitch</span><br />貼圖</h3>
+            <p>
+              為實況頻道製作符合角色與品牌風格的聊天室貼圖，將角色表情、招牌動作與頻道梗轉化成觀眾能立即使用的互動素材。
+            </p>
+          </div>
+          <div class="partner-service-mark" aria-hidden="true">
+            <span>Live chat identity</span><strong>EMOTES.</strong><small>Twitch channel art</small>
+          </div>
+        </div>
+        <div class="partner-benefit">
+          <div>
+            <p class="kicker">Mochi citizen benefit</p>
+            <h3>MOCHI 市民<br /><span>專屬優惠</span></h3>
+          </div>
+          <div class="partner-benefit-copy">
+            <p>MOCHI 市民向 DAXION STUDIO 委託角色立繪、Q版跳跳或 Twitch 貼圖，可享市民專屬合作優惠。</p>
+            <strong>委託前請先告知 MOCHI 市民身分。實際優惠內容、製作規格與可排檔期由合作繪師確認。</strong>
+          </div>
+        </div>
+        <div class="partner-portfolio">
+          <div class="partner-portfolio-head">
+            <div>
+              <p class="kicker">DAXION STUDIO works</p>
+              <h3>Q版跳跳<br /><span>差分範例</span></h3>
+            </div>
+            <p>
+              每組都是同一角色的 A／B
+              兩張差分。白色小人用來示意同一角色的兩種表情，其餘範例呈現角色完成後的動作與表情變化。
+            </p>
+          </div>
           <div class="partner-samples" aria-label="DAXION STUDIO Q版跳跳差分範例">
-            <article class="partner-pair"><div class="partner-pair-media"><button class="partner-sample" type="button" data-lightbox-src="./assets/partners/daxion/chibi-01.png" data-lightbox-title="基礎表情差分 A"><img src="./assets/partners/daxion/chibi-01.png" alt="Q版跳跳基礎表情差分 A" loading="lazy"></button><button class="partner-sample" type="button" data-lightbox-src="./assets/partners/daxion/chibi-05.png" data-lightbox-title="基礎表情差分 B"><img src="./assets/partners/daxion/chibi-05.png" alt="Q版跳跳基礎表情差分 B" loading="lazy"></button></div><div class="partner-pair-caption"><b>基礎表情差分</b><span>A ＋ B</span></div></article>
-            <article class="partner-pair"><div class="partner-pair-media"><button class="partner-sample" type="button" data-lightbox-src="./assets/partners/daxion/chibi-02.png" data-lightbox-title="角色動作差分 A"><img src="./assets/partners/daxion/chibi-02.png" alt="Q版跳跳角色動作差分 A" loading="lazy"></button><button class="partner-sample" type="button" data-lightbox-src="./assets/partners/daxion/chibi-03.png" data-lightbox-title="角色動作差分 B"><img src="./assets/partners/daxion/chibi-03.png" alt="Q版跳跳角色動作差分 B" loading="lazy"></button></div><div class="partner-pair-caption"><b>動作與表情差分</b><span>A ＋ B</span></div></article>
-            <article class="partner-pair"><div class="partner-pair-media"><button class="partner-sample" type="button" data-lightbox-src="./assets/partners/daxion/chibi-04.png" data-lightbox-title="角色表情差分 A"><img src="./assets/partners/daxion/chibi-04.png" alt="Q版跳跳角色表情差分 A" loading="lazy"></button><button class="partner-sample" type="button" data-lightbox-src="./assets/partners/daxion/chibi-06.png" data-lightbox-title="角色表情差分 B"><img src="./assets/partners/daxion/chibi-06.png" alt="Q版跳跳角色表情差分 B" loading="lazy"></button></div><div class="partner-pair-caption"><b>角色表情差分</b><span>A ＋ B</span></div></article>
+            <article class="partner-pair">
+              <div class="partner-pair-media">
+                <button
+                  class="partner-sample"
+                  type="button"
+                  data-lightbox-src="./assets/partners/daxion/chibi-01.png"
+                  data-lightbox-title="基礎表情差分 A"
+                >
+                  <img
+                    src="./assets/web/partners/daxion/chibi-01.webp"
+                    alt="Q版跳跳基礎表情差分 A"
+                    loading="lazy"
+                  /></button
+                ><button
+                  class="partner-sample"
+                  type="button"
+                  data-lightbox-src="./assets/partners/daxion/chibi-05.png"
+                  data-lightbox-title="基礎表情差分 B"
+                >
+                  <img
+                    src="./assets/web/partners/daxion/chibi-05.webp"
+                    alt="Q版跳跳基礎表情差分 B"
+                    loading="lazy"
+                  />
+                </button>
+              </div>
+              <div class="partner-pair-caption"><b>基礎表情差分</b><span>A ＋ B</span></div>
+            </article>
+            <article class="partner-pair">
+              <div class="partner-pair-media">
+                <button
+                  class="partner-sample"
+                  type="button"
+                  data-lightbox-src="./assets/partners/daxion/chibi-02.png"
+                  data-lightbox-title="角色動作差分 A"
+                >
+                  <img
+                    src="./assets/web/partners/daxion/chibi-02.webp"
+                    alt="Q版跳跳角色動作差分 A"
+                    loading="lazy"
+                  /></button
+                ><button
+                  class="partner-sample"
+                  type="button"
+                  data-lightbox-src="./assets/partners/daxion/chibi-03.png"
+                  data-lightbox-title="角色動作差分 B"
+                >
+                  <img
+                    src="./assets/web/partners/daxion/chibi-03.webp"
+                    alt="Q版跳跳角色動作差分 B"
+                    loading="lazy"
+                  />
+                </button>
+              </div>
+              <div class="partner-pair-caption"><b>動作與表情差分</b><span>A ＋ B</span></div>
+            </article>
+            <article class="partner-pair">
+              <div class="partner-pair-media">
+                <button
+                  class="partner-sample"
+                  type="button"
+                  data-lightbox-src="./assets/partners/daxion/chibi-04.png"
+                  data-lightbox-title="角色表情差分 A"
+                >
+                  <img
+                    src="./assets/web/partners/daxion/chibi-04.webp"
+                    alt="Q版跳跳角色表情差分 A"
+                    loading="lazy"
+                  /></button
+                ><button
+                  class="partner-sample"
+                  type="button"
+                  data-lightbox-src="./assets/partners/daxion/chibi-06.png"
+                  data-lightbox-title="角色表情差分 B"
+                >
+                  <img
+                    src="./assets/web/partners/daxion/chibi-06.webp"
+                    alt="Q版跳跳角色表情差分 B"
+                    loading="lazy"
+                  />
+                </button>
+              </div>
+              <div class="partner-pair-caption"><b>角色表情差分</b><span>A ＋ B</span></div>
+            </article>
           </div>
         </div>
-      </div></section>
-    </div>
-  </main>
-
-  <footer class="footer"><div class="shell footer-main"><h2 class="footer-word">NEW <span>ERA</span></h2><nav class="footer-links" aria-label="頁尾導覽"><a href="#features" data-route="features">城市體驗</a><a href="#jobs" data-route="jobs">職業人生</a><a href="#guide" data-route="guide">新手加入</a><a href="#gallery" data-route="gallery">城市影像</a><a href="#partners" data-route="partners">合作夥伴</a><a href="https://www.paypal.com/paypalme/strawberrytown" target="_blank" rel="noopener noreferrer">贊助我們 ↗</a><a href="https://arkprojecttw.com/" target="_blank" rel="noopener noreferrer">ARKPROJECT 官網 ↗</a><a href="https://discord.gg/GF54979JNR" target="_blank" rel="noopener">Discord ↗</a></nav></div><div class="shell footer-bottom"><span>© <span id="year"></span> NEW ERA. All stories belong to their players.</span><span>100% Roleplay · A world by ARK PROJECT</span></div></footer>
-
-  <div class="overlay" id="connect" role="dialog" aria-modal="true" aria-labelledby="connectTitle"><div class="modal"><div class="modal-head"><small>DIRECT CONNECTION</small><button class="close" type="button" data-close aria-label="關閉">×</button></div><div class="modal-body"><h2 id="connectTitle">準備進入 NEW ERA？</h2><p>下方按鈕會啟動 FiveM。如果瀏覽器沒有反應，請確認已安裝 FiveM，或複製指令後在 FiveM 按 F8 貼上。</p><div class="modal-actions"><button class="button" type="button" id="launch">啟動 FiveM ↗</button><button class="command" type="button" data-copy>connect mochirp2025.zapto.org <span>複製</span></button></div><p class="copy-hint" id="copyHint">已複製連線指令</p></div></div></div>
-  <div class="overlay lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="影像預覽"><div class="lightbox-inner"><button class="close" type="button" data-close aria-label="關閉">×</button><img id="lightboxImg" src="" alt=""><p id="lightboxCaption"></p></div></div><div class="toast" id="toast" role="status" aria-live="polite"></div>
-
-  <script>
-  const cfg={connectUrl:'fivem://connect/162.222.17.19:30120',ip:'mochirp2025.zapto.org',cfx:'6mm8pj7',discord:'https://discord.gg/GF54979JNR',maxPlayers:50};
-  const content={
-    features:[
-      {title:'Mochi 玩家中心',text:'整合任務、活動與獎勵的成長中樞。無論日常 RP、工作或探索城市，每一步都會累積成角色的長期紀錄。',points:['完成每日、每週與職業任務','累積 Mochi Point 與角色經驗','解鎖 Mochi Pass、成就徽章及專屬商店'],meta:'PLAYER HUB / PROGRESSION',image:'./assets/features/player-center.png'},
-      {title:'Mochi 賭場',text:'每週五夜晚開放的西海岸娛樂空間。可以試手氣、挑戰牌桌，或單純和朋友一起度過週末。',points:['籌碼購買與兌換、老虎機、二十一點','幸運轉盤、輪盤遊戲與賭場商店','每週五 17:00 至週六 06:00 開放'],meta:'FRI 17:00 — SAT 06:00',image:'./assets/features/casino.png'},
-      {title:'NEW ERA 市議大會',text:'讓城市意見被整理、被聽見，也能被公開討論。市民、公職與各行業代表共同參與，讓城市在對話中持續成長。',points:['所有市民皆可參與並自由提問','市政府、職業與犯罪勢力代表發言','Discord 語音會議，會前公開成員名冊'],meta:'MONTHLY / PUBLIC FORUM',image:'./assets/features/city-council.png'},
-      {title:'動物互動系統',text:'城市裡的小動物不只是背景。靠近牠們、理解牠們的狀態，為忙碌的城市生活留下一點療癒。',points:['撫摸互動，協助降低角色壓力','準備合適食物與飲水進行照顧','查看資訊與浪浪揮手等情境選項'],meta:'ANIMAL INTERACTION',image:'./assets/features/animal-interaction.png'},
-      {title:'浮動物價系統',text:'商品與服務價格會隨市場變化，不同時間可能有不同價值。觀察行情、抓準時機，讓每次交易更有策略。',points:['自助修車價格隨市場調整','職業收購商定期浮動收購價格','8231 物資交易所與洗錢點同步波動'],meta:'DYNAMIC CITY ECONOMY',image:'./assets/features/dynamic-economy.png'},
-      {title:'原住民互動系統',text:'城市居民不再只是路過的背景人物。透過自由聊天、送禮與關係累積，從街角對話發現任務外的情報與緣分。',points:['自由聊天與自然對話選擇','收集資訊、贈送物品並建立關係','熟悉度提升後解鎖更多內容與驚喜'],meta:'NPC RELATION SYSTEM',image:'./assets/features/npc-interaction.png'},
-      {title:'扭蛋機系統',text:'完成任務與成就取得 Mochi Point，再兌換扭蛋券。每一次投入，都是角色努力累積而來的小小期待。',points:['玩家中心成就與各類任務皆可累積點數','使用 Mochi Point 兌換扭蛋券','查詢扭蛋券、抽蛋機與歷史紀錄'],meta:'GACHA / REWARD LOOP',image:'./assets/features/gacha.png'},
-      {title:'Mochi 每日賭盤',text:'每天由系統隨機抽選一種玩法，直接使用遊戲貨幣參與。今天輸贏不代表明天，每日都是全新一局。',points:['賭大小：猜下一個結果大小','賭單雙：選擇單數或雙數','六合彩：選擇幸運號碼取得驚喜回報'],meta:'DAILY RANDOM GAME',image:'./assets/features/daily-betting.png'}
-    ],
-    jobs:[['警政署','由中北警局與市區警局共同構成，兩座警局皆隸屬警政署體系。分區守護城市安全，並在案件、秩序與人情之間做出角色選擇。',[['./assets/jobs/north-police-logo.png','中北警局'],['./assets/jobs/city-police-logo.png','市區警局']],'logos'],['西狐海岸','在海岸據點投入接待、餐飲與日常營運，認識來自城市各處的客人，讓工作成為相遇的開始。','./assets/jobs/west-fox-coast-logo.png','contain','西狐海岸 Logo'],['夏家汽修','提供車輛維修、改裝與道路支援。用專業處理每一台車，也慢慢累積屬於角色的熟客關係。','./assets/jobs/xia-auto-logo.png','contain','夏家汽修 Logo'],['莉姿脫衣酒吧','走進城市夜生活的舞台，參與演出、接待與現場營運，在霓虹與聚光燈下創造不同的角色故事。','./assets/jobs/lizzy-strip-club.png','contain','莉姿脫衣酒吧霓虹招牌']],
-    crimes:[['大麻種植','取得種子與園藝資源後培育不同品種。地點、材料與銷售方式，都需要在角色互動中探索。','./assets/crime/marijuana-cultivation.png'],['街頭搶劫','門檻較低的犯罪入口，但每一次出手仍會留下風險、目擊者與後續關係。','./assets/crime/street-robbery.png'],['走私車任務','接取任務、找到目標並突破封鎖。警報在逃逸時觸發，路線與臨場判斷決定結果。','./assets/crime/smuggling-vehicle.png'],['商店搶劫','使用工具撬開收銀機與保險櫃。準備、時間與警方反應共同決定能不能安全離開。','./assets/crime/store-robbery.png'],['珠寶店行動','破壞電力後展開行動，每次出現的名貴物品不盡相同，也伴隨更高層級追捕。','./assets/crime/jewelry-store.png'],['銀行搶劫','從小型銀行到大型金庫，需要鑽孔機、鋁熱劑、切割設備與完整分工。','./assets/crime/bank-robbery.png'],['ATM 撬取','使用工具對 ATM 展開嘗試。快速的收益，也意味著快速累積的注意。','./assets/crime/atm-pry.png'],['非法交易','向指定對象販售贓物與違禁品。等級影響品項、價格與被通報的風險。','./assets/crime/illegal-trade.png'],['幫派地盤戰','成立幫派後參與。每日晚間可爭奪據點、擴張範圍，也必須面對其他勢力回應。','./assets/crime/gang-territory.png'],['地下合成台','城市暗處藏著不同用途的非法設施。位置與方法不會直接告訴你，只能靠關係與探索。','./assets/crime/underground-lab.png']],
-    steps:[['加入官方 Discord','加入 NEW ERA 社群，完成身分驗證，依序閱讀公告、城市規章與新手資訊。','link'],['確認 GTA V 可以啟動','從 Rockstar Games Launcher 或 Steam 正常開啟 GTA V 傳承版一次，進入主畫面後再關閉。'],['安裝並登入 FiveM','從 FiveM 官方網站下載並安裝，登入 Rockstar 帳號。首次啟動需要更新與下載檔案。'],['連線 NEW ERA','點擊網站的「立即進城」。若瀏覽器沒有反應，開啟 FiveM 後按 F8，貼上連線指令。','command'],['建立第一位角色','使用符合規章的姓名，先想好簡單個性、來城理由與想嘗試的工作，其他故事可以慢慢長出來。'],['開始第一個小時','熟悉背包、手機、地圖與語音，找一份入門工作，並以角色身分和第一位市民打招呼。']],
-    faqs:[['FiveM 打不開或一直閃退','嘗試以系統管理員身分啟動 FiveM。暫時關閉防毒或防火牆後再試，也請確認顯示卡驅動已更新。'],['連不上伺服器','確認 FiveM 已登入 Rockstar 帳號，建議先使用網站的一鍵連線。VPN 可能影響連線品質。'],['卡在 Loading 或讀取很久','首次進城或城市更新後，載入 5–10 分鐘屬正常情況。超過 15 分鐘可重新啟動。'],['沒有聲音或麥克風無法使用','檢查 FiveM 語音設定中的輸入、輸出裝置，並確認 Windows 預設裝置與麥克風權限。'],['如何清除 FiveM 快取','完全關閉 FiveM，開啟 FiveM Application Data → data，刪除 server-cache-priv 資料夾，再重新啟動。']]
-  };
-  const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)],pad=n=>String(n).padStart(2,'0'),esc=s=>String(s).replace(/[&<>'"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[c]));
-  function normalizeTitles(){const punctuation=/[，。！？、：；,.!?;:·•…—–―／\/\\|×「」『』（）()【】〈〉《》“”"'‘’&+＝=]/g;$$('h1,h2,h3,.faq-q>span:first-child').forEach(el=>{const walker=document.createTreeWalker(el,NodeFilter.SHOW_TEXT),nodes=[];while(walker.nextNode())nodes.push(walker.currentNode);nodes.forEach(node=>node.nodeValue=node.nodeValue.replace(punctuation,'').toUpperCase())})}
-  function cards(){
-    $('#features').innerHTML=content.features.map((x,i)=>`<article class="feature"><button class="feature-media" type="button" data-feature-image="${esc(x.image)}" data-feature-title="${esc(x.title)}" aria-label="放大查看 ${esc(x.title)}"><img src="${esc(x.image)}" alt="${esc(x.title)} 玩法介紹" loading="lazy" decoding="async"></button><div class="feature-copy"><span class="no">FEATURE / ${pad(i+1)}</span><h2>${esc(x.title)}</h2><p>${esc(x.text)}</p><ul class="feature-points">${x.points.map(point=>`<li>${esc(point)}</li>`).join('')}</ul><small>${esc(x.meta)}</small></div></article>`).join('');
-    $('#jobs').innerHTML=content.jobs.map((x,i)=>`<article class="job${x[2]?' has-image':''}"><span class="no">${pad(i+1)}</span><h2>${esc(x[0])}</h2><p>${esc(x[1])}</p>${Array.isArray(x[2])?`<div class="job-logo-group">${x[2].map(logo=>`<figure><img src="${esc(logo[0])}" alt="${esc(logo[1])}徽章" loading="lazy"><figcaption>${esc(logo[1])}</figcaption></figure>`).join('')}</div>`:x[2]?`<img class="job-logo${x[3]==='cover'?' cover':''}" src="${esc(x[2])}" alt="${esc(x[4]||`${x[0]}識別圖片`)}" loading="lazy">`:''}</article>`).join('');
-    $('#crimes').innerHTML=content.crimes.map((x,i)=>`<article class="crime${x[2]?' has-image':''}">${x[2]?`<button class="crime-media" type="button" data-lightbox-src="${esc(x[2])}" data-lightbox-title="${esc(x[0])}" aria-label="放大查看 ${esc(x[0])}"><img src="${esc(x[2])}" alt="${esc(x[0])}玩法圖片" loading="lazy" decoding="async"></button>`:''}<span class="no">${pad(i+1)}</span><div class="crime-copy"><h2>${esc(x[0])}</h2><p>${esc(x[1])}</p></div></article>`).join('');
-    $('#steps').innerHTML=content.steps.map(x=>`<article class="step"><h3>${esc(x[0])}</h3><p>${esc(x[1])}</p>${x[2]==='link'?`<a href="${cfg.discord}" target="_blank" rel="noopener">前往 Discord ↗</a>`:''}${x[2]==='command'?`<button class="command" type="button" data-copy>connect ${cfg.ip}<span>點擊複製</span></button>`:''}</article>`).join('');
-    $('#faqs').innerHTML=content.faqs.map(x=>`<article class="faq-item"><button class="faq-q" type="button" aria-expanded="false"><span>${esc(x[0])}</span><span>＋</span></button><div class="faq-a"><p>${esc(x[1])}</p></div></article>`).join('')
-  }
-  const captions=['故事從相遇開始','把今天留在城市裡','換一個角度看生活','夜色亮起以後','平凡日子的光','和熟悉的人一起','城市偶然發生的事','角色正在長大','新的一頁','某個值得記住的晚上'];const galleryTotal=87,galleryPageSize=12;let galleryPage=1;
-  const galleryPath=i=>`./assets/album/${pad(i)}.${i<=4?'jpg':'png'}`;
-  function gallery(){const pages=Math.ceil(galleryTotal/galleryPageSize),start=galleryTotal-(galleryPage-1)*galleryPageSize,end=Math.max(1,start-galleryPageSize+1);let html='';for(let i=start;i>=end;i--){const c=captions[(i-1)%captions.length];html+=`<figure class="gallery-item" tabindex="0" data-src="${galleryPath(i)}" data-caption="${esc(c)}"><img src="${galleryPath(i)}" alt="NEW ERA 城市影像 ${pad(i)}" loading="lazy" decoding="async"><figcaption>${pad(i)} / ${esc(c)}</figcaption></figure>`}$('#gallery').innerHTML=html;$('#galleryCount').textContent=`${pad(start)}—${pad(end)}`;$('#galleryPrev').disabled=galleryPage===1;$('#galleryNext').disabled=galleryPage===pages;$('#galleryPages').innerHTML=Array.from({length:pages},(_,i)=>`<button class="page-number${galleryPage===i+1?' current':''}" type="button" data-gallery-page="${i+1}" aria-label="前往第 ${i+1} 頁"${galleryPage===i+1?' aria-current="page"':''}>${i+1}</button>`).join('');$$('.gallery-item').forEach(el=>{const open=()=>{$('#lightboxImg').src=el.dataset.src;$('#lightboxImg').alt=el.dataset.caption;$('#lightboxCaption').textContent=el.dataset.caption;overlay('lightbox')};el.onclick=open;el.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open()}}})}
-  function setGalleryPage(page){const pages=Math.ceil(galleryTotal/galleryPageSize);galleryPage=Math.max(1,Math.min(pages,page));gallery();$('.gallery-bar').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'})}
-  function route(name,push=true){const allowed=['home','features','jobs','crime','guide','gallery','partners'];name=allowed.includes(name)?name:'home';$$('.page').forEach(x=>x.classList.toggle('active',x.dataset.page===name));$$('.nav-link').forEach(x=>x.classList.toggle('current',x.dataset.route===name));closeMenu();closeOverlays();if(push&&location.hash!==`#${name}`)history.pushState(null,'',`#${name}`);scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});document.title=name==='home'?'NEW ERA YOUR STORY STARTS HERE':`${({features:'城市體驗',jobs:'職業人生',crime:'地下世界',guide:'新手加入',gallery:'城市影像',partners:'合作夥伴'})[name]} NEW ERA`;requestAnimationFrame(reveals)}
-  function menu(){const m=$('#mobileMenu'),open=!m.classList.contains('open');m.classList.toggle('open',open);m.setAttribute('aria-hidden',String(!open));$('#menuBtn').setAttribute('aria-expanded',String(open));document.body.classList.toggle('locked',open)}function closeMenu(){$('#mobileMenu').classList.remove('open');$('#mobileMenu').setAttribute('aria-hidden','true');$('#menuBtn').setAttribute('aria-expanded','false');document.body.classList.remove('locked')}
-  let lastFocus=null;function overlay(id){lastFocus=document.activeElement;const el=$('#'+id);el.classList.add('open');document.body.classList.add('locked');$('.close',el)?.focus()}function closeOverlays(){$$('.overlay').forEach(x=>x.classList.remove('open'));document.body.classList.remove('locked');if(lastFocus&&document.contains(lastFocus))lastFocus.focus({preventScroll:true})}
-  let toastTimer;function toast(msg){const t=$('#toast');t.textContent=msg;t.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('show'),1800)}async function copy(){const v=`connect ${cfg.ip}`;try{await navigator.clipboard.writeText(v)}catch{const t=document.createElement('textarea');t.value=v;t.style.cssText='position:fixed;opacity:0';document.body.appendChild(t);t.select();document.execCommand('copy');t.remove()}$('#copyHint').classList.add('show');toast('已複製連線指令');setTimeout(()=>$('#copyHint').classList.remove('show'),1700)}
-  async function status(){try{const source=encodeURIComponent(`https://frontend.cfx-services.net/api/servers/single/${cfg.cfx}`),url=`https://img.shields.io/badge/dynamic/json?url=${source}&query=%24.Data.clients&label=players&cacheSeconds=60`,r=await fetch(url,{cache:'no-store'});if(!r.ok)throw 0;const svg=await r.text(),doc=new DOMParser().parseFromString(svg,'image/svg+xml'),match=(doc.querySelector('title')?.textContent||'').match(/players:\s*(\d+)/i);if(!match)throw 0;$$('[data-status]').forEach(x=>x.textContent='城市開放中');$$('[data-players]').forEach(x=>x.textContent=Number(match[1]));$$('[data-max]').forEach(x=>x.textContent=cfg.maxPlayers);$$('[data-dot]').forEach(x=>x.className='dot online')}catch{$$('[data-status]').forEach(x=>x.textContent='狀態待確認');$$('[data-players]').forEach(x=>x.textContent='--');$$('[data-dot]').forEach(x=>x.className='dot offline')}}
-  document.addEventListener('click',e=>{const trigger=e.target.closest('[data-feature-image],[data-lightbox-src]');if(!trigger)return;const src=trigger.dataset.featureImage||trigger.dataset.lightboxSrc,title=trigger.dataset.featureTitle||trigger.dataset.lightboxTitle||'NEW ERA 影像';$('#lightboxImg').src=src;$('#lightboxImg').alt=title;$('#lightboxCaption').textContent=title;overlay('lightbox')});
-  let observer;function reveals(){observer?.disconnect();observer=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');observer.unobserve(e.target)}}),{threshold:.12});$$('.page.active .reveal').forEach(x=>observer.observe(x))}
-  function init(){cards();normalizeTitles();gallery();$('#year').textContent=new Date().getFullYear();$('#menuBtn').onclick=menu;$$('[data-route]').forEach(a=>a.onclick=e=>{e.preventDefault();route(a.dataset.route)});$$('[data-connect]').forEach(b=>b.onclick=()=>overlay('connect'));$$('[data-close]').forEach(b=>b.onclick=closeOverlays);$$('.overlay').forEach(o=>o.onclick=e=>{if(e.target===o)closeOverlays()});$('#launch').onclick=()=>location.href=cfg.connectUrl;document.addEventListener('click',e=>{if(e.target.closest('[data-copy]'))copy()});$('#galleryPrev').onclick=()=>setGalleryPage(galleryPage-1);$('#galleryNext').onclick=()=>setGalleryPage(galleryPage+1);$('#galleryPages').onclick=e=>{const b=e.target.closest('[data-gallery-page]');if(b)setGalleryPage(Number(b.dataset.galleryPage))};$('#faqs').onclick=e=>{const b=e.target.closest('.faq-q');if(!b)return;const item=b.closest('.faq-item'),open=!item.classList.contains('open');item.classList.toggle('open',open);b.setAttribute('aria-expanded',String(open))};addEventListener('hashchange',()=>route(location.hash.slice(1)||'home',false));addEventListener('scroll',()=>{const m=document.documentElement.scrollHeight-innerHeight;$('#progress').style.width=`${m>0?scrollY/m*100:0}%`},{passive:true});document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeOverlays();closeMenu()}});route(location.hash.slice(1)||'home',false);status()}
-  init();
-  </script>
-</body>
+        <div class="end">
+          <a href="#home" class="more"
+            ><svg aria-hidden="true" class="icon left-icon"><use href="#left"></use></svg> 回首頁</a
+          ><button class="button primary" type="button" data-connect>
+            <svg aria-hidden="true" class="icon play-icon"><use href="#play"></use></svg> 立即進城
+          </button>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <div class="shell">
+        <a class="brand" href="#home" aria-label="回到麻糬新紀元首頁">
+          <img width="48" height="48" src="./assets/web/mochi-new-era-logo.webp" alt="" />
+          <span>NEW ERA<small>BY ARK PROJECT</small></span>
+        </a>
+        <nav aria-label="頁尾導覽">
+          <a href="#features">城市體驗</a>
+          <a href="#jobs">職業人生</a>
+          <a href="#crime">地下世界</a>
+          <a href="#guide">新手指南</a>
+          <a href="#gallery">城市影像</a>
+          <a href="#partners">合作夥伴</a>
+          <a
+            class="support-link"
+            href="https://www.paypal.com/paypalme/strawberrytown"
+            target="_blank"
+            rel="noopener noreferrer"
+            ><svg aria-hidden="true" class="icon" viewBox="0 0 24 24">
+              <path
+                d="M20.8 5.7a5.6 5.6 0 0 0-8 0L12 6.6l-.9-.9a5.6 5.6 0 0 0-8 8L12 22l8.8-8.3a5.6 5.6 0 0 0 0-8Z"
+              /></svg
+            >贊助我們</a
+          >
+        </nav>
+        <a class="more" href="https://discord.gg/GF54979JNR" target="_blank" rel="noopener"
+          ><svg aria-hidden="true" class="icon discord-icon"><use href="#discord"></use></svg> Discord
+          <svg aria-hidden="true" class="icon out-icon"><use href="#out"></use></svg
+        ></a>
+      </div>
+      <div class="shell copyright">© <span id="year">2026</span> MOCHI NEW ERA　·　ARK PROJECT</div>
+    </footer>
+    <dialog id="connect" aria-labelledby="connectTitle">
+      <div class="modal">
+        <button type="button" class="circle close" data-close aria-label="關閉" autofocus>
+          <svg aria-hidden="true" class="icon close-icon"><use href="#close"></use></svg>
+        </button>
+        <p class="kicker">Connect to New Era</p>
+        <h2 id="connectTitle">準備進城</h2>
+        <p class="computer-help">
+          已經安裝 FiveM？用下方按鈕直接連線，也可以在 FiveM 按 F8，貼上指令後按 Enter。
+        </p>
+        <p class="phone-help">
+          先在手機加入 Discord 完成驗證。回到電腦後，開啟 FiveM，按 F8 並輸入下方指令即可進城。
+        </p>
+        <div class="actions">
+          <a class="button primary" id="launch" href="fivem://connect/162.222.17.19:30120"
+            ><svg aria-hidden="true" class="icon play-icon"><use href="#play"></use></svg> 啟動 FiveM</a
+          >
+          <a class="button" href="https://discord.gg/GF54979JNR" target="_blank" rel="noopener"
+            ><svg aria-hidden="true" class="icon discord-icon"><use href="#discord"></use></svg> 加入
+            Discord</a
+          >
+        </div>
+        <div class="copy-area">
+          <div class="command">
+            <input readonly aria-label="FiveM 連線指令" value="connect mochirp2025.zapto.org" /><button
+              type="button"
+              data-copy
+            >
+              複製指令
+            </button>
+          </div>
+          <span class="feedback" role="status"></span>
+        </div>
+        <a class="more" href="#guide"
+          >查看新手指南 <svg aria-hidden="true" class="icon arrow-icon"><use href="#arrow"></use></svg
+        ></a>
+      </div>
+    </dialog>
+    <dialog id="lightbox" aria-label="影像預覽">
+      <button type="button" class="circle close" data-close aria-label="關閉影像" autofocus>
+        <svg aria-hidden="true" class="icon close-icon"><use href="#close"></use></svg>
+      </button>
+      <div class="photo-view">
+        <div id="imageHost"></div>
+        <p id="imageError" hidden>暫時無法載入圖片，請再試一次。</p>
+        <div class="photo-controls">
+          <button class="circle" type="button" data-photo="-1" aria-label="上一張">
+            <svg aria-hidden="true" class="icon left-icon"><use href="#left"></use></svg>
+          </button>
+          <p id="caption" aria-live="polite"></p>
+          <button class="circle" type="button" data-photo="1" aria-label="下一張">
+            <svg aria-hidden="true" class="icon right-icon"><use href="#right"></use></svg>
+          </button>
+        </div>
+      </div>
+    </dialog>
+  </body>
 </html>
